@@ -432,8 +432,8 @@ main{flex:1;position:relative;overflow:hidden}
         <h1>더보기</h1>
       </div>
       <div class="profile" onclick="App.openMemberMe()">
-        <span class="av" id="moreAv">김</span>
-        <span class="profile-main"><b id="moreName">김민지</b><span id="moreMeta">구월필라테스 · 원장</span></span>
+        <span class="av" id="moreAv">이</span>
+        <span class="profile-main"><b id="moreName">이하늘</b><span id="moreMeta">구월필라테스 · 원장</span></span>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
       <div class="sect">스튜디오</div>
@@ -446,7 +446,7 @@ main{flex:1;position:relative;overflow:hidden}
         <button class="mitem" onclick="App.openInstructors()">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19.5c.7-3.3 3.2-5.1 6.5-5.1s5.8 1.8 6.5 5.1"/></svg></span>
           <span>강사 관리</span>
-          <span class="val" id="setInstructors">강사 3명</span>
+          <span class="val" id="setInstructors">강사 1명</span>
         </button>
         <button class="mitem" onclick="App.tab('alerts')">
           <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5S6.5 14 6.5 10Z"/><path d="M10 18.5a2 2 0 0 0 4 0"/></svg></span>
@@ -516,7 +516,7 @@ var App = (function () {
   'use strict';
 
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
-  var KEY = 'guwol.pilates.v2';
+  var KEY = 'guwol.pilates.v3';
   var KINDS = ['개인', '그룹', '듀엣'];
   var K_CLASS = { '개인': '1:1 개인 레슨', '그룹': '기구 그룹 6:1 리포머·캐딜락', '듀엣': '듀엣 레슨' };
   var K_CAP = { '개인': 1, '그룹': 6, '듀엣': 2 };
@@ -583,7 +583,7 @@ var App = (function () {
       var raw = localStorage.getItem(KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
-      if (o && o.version === 2 && o.reservations) return o;
+      if (o && o.version === 3 && o.reservations) return o;
     } catch (e) {}
     return null;
   }
@@ -592,11 +592,11 @@ var App = (function () {
     buildIndex();
   }
   function normalize(o) {
-    o.version = 2;
+    o.version = 3;
     o.studio = o.studio || '구월필라테스';
-    o.owner = o.owner || { name: '김민지', role: '원장' };
+    o.owner = o.owner || { name: '이하늘', role: '원장' };
     o.notice = o.notice || '평일 오전 9–12시 · 오후 3–6시 1:1 개인 레슨 운영. 예약 변경은 수업 2시간 전까지 가능합니다.';
-    o.instructors = o.instructors && o.instructors.length ? o.instructors : ['김민지', '박서연', '이하은'];
+    o.instructors = o.instructors && o.instructors.length ? o.instructors : ['안채린'];
     o.members = o.members || {};
     o.reservations = o.reservations || [];
     o.alerts = o.alerts || [];
@@ -645,7 +645,7 @@ var App = (function () {
     var rnd = mulberry32(20261201);
     var t = todayYmd();
     var i, a, k, j;
-    var instructors = ['김민지', '박서연', '이하은'];
+    var instructors = ['안채린'];
     var members = {};
     for (i = 0; i < POOL.length; i++) {
       members[POOL[i]] = { pass: '10회권', remain: 0, phone: '010-****-****', memo: '1:1 개인 레슨' };
@@ -724,9 +724,9 @@ var App = (function () {
     var fn = first ? first.members[0] : POOL[0];
 
     return normalize({
-      version: 2,
+      version: 3,
       studio: '구월필라테스',
-      owner: { name: '김민지', role: '원장' },
+      owner: { name: '이하늘', role: '원장' },
       notice: '평일 오전 9–12시 · 오후 3–6시 1:1 개인 레슨 운영. 예약 변경은 수업 2시간 전까지 가능합니다.',
       instructors: instructors,
       members: members,
@@ -1011,7 +1011,7 @@ var App = (function () {
     var end = r ? r.end : addMin(start, 50);
     var kind = r ? r.kind : '개인';
     var cls = r ? r.cls : K_CLASS[kind];
-    var instr = r ? r.instructor : (D.instructors[0] || '김민지');
+    var instr = r ? r.instructor : (D.instructors[0] || '안채린');
     var mems = r ? (r.members || []).join(', ') : '';
     var cap = r ? r.cap : K_CAP[kind];
     var st = r ? r.status : '확정';
@@ -1062,7 +1062,7 @@ var App = (function () {
     var end = val('f-end') || addMin(start, 50);
     var kind = val('f-kind') || '개인';
     var cls = val('f-cls') || K_CLASS[kind];
-    var instr = val('f-instr') || D.instructors[0] || '김민지';
+    var instr = val('f-instr') || D.instructors[0] || '안채린';
     var names = val('f-members').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
     if (!names.length) { toast('회원명을 입력해 주세요'); return; }
     var cap = parseInt(val('f-cap'), 10);
@@ -1360,7 +1360,7 @@ var App = (function () {
   function renderMore() {
     setText('setStudio', D.studio);
     setText('setInstructors', '강사 ' + D.instructors.length + '명');
-    var own = D.owner || { name: '김민지', role: '원장' };
+    var own = D.owner || { name: '이하늘', role: '원장' };
     setText('moreMeta', D.studio + ' · ' + own.role);
     var av = $('moreAv'); if (av) av.textContent = own.name.slice(0, 1);
     setText('moreName', own.name);
