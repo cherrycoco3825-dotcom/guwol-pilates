@@ -874,7 +874,9 @@
   }
 
   /* ---------------- sheet ---------------- */
+  var sheetOpen = false;
   function openSheet(block){
+    sheetOpen = true;
     editingId = block ? block.id : null;
     el.sheetTitle.textContent = block ? "일정 수정" : "일정 추가";
     el.mName.value = block ? block.name : "";
@@ -890,6 +892,7 @@
     el.backdrop.classList.remove("open");
     el.backdrop.setAttribute("aria-hidden", "true");
     editingId = null;
+    sheetOpen = false;
   }
   function nextStartGuess(){
     var last = state.blocks[state.blocks.length - 1];
@@ -912,11 +915,12 @@
     }else{
       state.blocks.push({id: uid(), name: name, start: start, end: end, done: false});
     }
+    var wasEdit = !!editingId;
     sortBlocks();
     save();
     renderAll();
     closeSheet();
-    toast(editingId ? "일정을 수정했어요" : "일정을 추가했어요");
+    toast(wasEdit ? "일정을 수정했어요" : "일정을 추가했어요");
   }
 
   function deleteBlock(){
@@ -959,16 +963,21 @@
     var parts = btn.getAttribute("data-step").split(":");
     var which = parts[0];
     var delta = parseInt(parts[1], 10);
+    var before = phaseMs(which);
     if (which === "focus"){
       state.focus = clamp(state.focus + delta, 5, 120);
     }else{
       state.brk = clamp(state.brk + delta, 5, 60);
     }
-    if (timer.phase === which && !timer.running && timer.leftMs >= timer.totalMs - 500){
-      timer.totalMs = phaseMs(timer.phase);
-      timer.leftMs = timer.totalMs;
-    }else if (timer.phase === which){
-      timer.totalMs = phaseMs(timer.phase);
+    var after = phaseMs(which);
+    if (timer.phase === which){
+      timer.totalMs = after;
+      if (timer.running){
+        timer.leftMs = clamp(timer.leftMs + (after - before), 1000, after);
+        timer.endAt = Date.now() + timer.leftMs;
+      }else if (timer.leftMs >= before - 500){
+        timer.leftMs = after;
+      }
     }
     save();
     renderTimer();
@@ -1009,7 +1018,7 @@
   el.mSave.addEventListener("click", saveSheet);
   el.mDelete.addEventListener("click", deleteBlock);
   el.backdrop.addEventListener("click", function(e){ if (e.target === el.backdrop) closeSheet(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && editingId !== null) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sheetOpen) closeSheet(); });
 
   el.btnClear.addEventListener("click", function(){
     state.blocks.forEach(function(b){ b.done = false; });
