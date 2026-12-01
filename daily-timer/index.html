@@ -720,7 +720,7 @@
     var prog = timer.totalMs > 0 ? clamp((timer.totalMs - left) / timer.totalMs, 0, 1) : 0;
     var C = 779.1;
     el.ringBar.setAttribute("stroke-dashoffset", String(C - C * prog));
-    el.ringBar.setAttribute("opacity", prog === 0 ? "0" : "1");
+    el.ringBar.setAttribute("opacity", prog > 0.012 ? "1" : "0");
     el.focusVal.textContent = state.focus + "분";
     el.breakVal.textContent = state.brk + "분";
     document.title = timer.running ? (mmss(left) + " · " + (isBreak ? "휴식" : "집중")) : "핑크 루틴";
