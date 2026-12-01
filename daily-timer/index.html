@@ -672,6 +672,7 @@
     el.orbTask.textContent = orbBlock ? orbBlock.name : "자유 시간";
   }
 
+  var lastCurrentId;
   function renderList(){
     var doneCount = state.blocks.filter(function(b){ return b.done; }).length;
     var total = state.blocks.length;
@@ -684,6 +685,7 @@
 
     el.emptyMsg.hidden = total > 0;
     var cur = currentBlock(new Date());
+    lastCurrentId = cur ? cur.id : null;
     var html = state.blocks.map(function(b){
       var cls = "blk tap";
       if (cur && cur.id === b.id) cls += " current";
@@ -733,6 +735,13 @@
     renderNow();
     renderList();
     renderTimer();
+  }
+
+  function refreshLive(){
+    renderNow();
+    var cur = currentBlock(new Date());
+    var id = cur ? cur.id : null;
+    if (id !== lastCurrentId) renderList();
   }
 
   /* ---------------- sound ---------------- */
@@ -1057,7 +1066,7 @@
   timer.totalMs = phaseMs("focus");
   timer.leftMs = timer.totalMs;
   renderAll();
-  setInterval(function(){ renderNow(); renderList(); }, 20000);
+  setInterval(refreshLive, 20000);
 })();
 </script>
 </body>
