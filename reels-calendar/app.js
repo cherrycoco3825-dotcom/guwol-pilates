@@ -107,7 +107,7 @@ function renderAccountBar(){
       <span class="chip-dot" style="--c:${a.color}"></span>${escapeHtml(a.handle || a.name)}
     </button>`).join('');
   html += `<button class="acct-chip add" data-act="add-account">+ 계정</button>`;
-  html += `<button class="acct-chip manage" data-act="manage-accounts">계정 관리</button>`;
+  html += `<button class="acct-chip manage" data-act="manage-accounts" aria-label="계정 관리">✎ 편집</button>`;
   bar.innerHTML = html;
 }
 
@@ -132,7 +132,7 @@ function renderSampleNote(){
   el.classList.toggle('hidden', !show);
   if(show){
     const n = state.posts.filter(p => p.sample).length;
-    el.innerHTML = `<span>샘플 일정 ${n}개를 넣어 두었어요. 계정 이름을 바꾸고 시작해 보세요.</span>
+    el.innerHTML = `<span>샘플 일정 ${n}개를 넣어 두었어요. ✎ 편집에서 계정 이름을 바꾸고 시작해 보세요.</span>
       <button data-act="clear-sample">샘플 지우기</button>`;
   }
 }
@@ -172,7 +172,7 @@ function renderCalendar(){
     const extra = items.length - 1;
     const inner = first.thumb
       ? `<img src="${first.thumb}" alt="" loading="lazy">`
-      : `<span class="cell-title">${escapeHtml(first.title || '제목 없는 릴스')}</span>`;
+      : `<span class="cell-title"><span>${escapeHtml(first.title || '제목 없는 릴스')}</span></span>`;
 
     html += `<button class="cell card ${isToday?'today':''} ${first.thumb?'':'no-thumb'}"
         data-act="cell" data-date="${dateStr}" aria-label="${label}"
@@ -651,7 +651,7 @@ async function openSettings(){
   try{
     if(navigator.storage && navigator.storage.estimate){
       const est = await navigator.storage.estimate();
-      if(est && est.quota) quota = `${(est.quota/1024/1024/1024).toFixed(1)}GB 중`;
+      if(est && est.quota) quota = `${(est.quota/1024/1024/1024).toFixed(1)}GB`;
     }
   }catch(e){}
 
@@ -667,6 +667,17 @@ async function openSettings(){
         <div class="stat-row"><span>썸네일 사진</span><b>${thumbs.length}장 · 약 ${fmtBytes(approx)}</b></div>
         <div class="stat-row"><span>저장 위치</span><b>이 기기 브라우저</b></div>
       </div>
+
+      <details class="guide">
+        <summary>사용법 보기</summary>
+        <ul>
+          <li>위쪽 계정 칩으로 <b>한 계정만</b> 보거나 <b>전체</b>를 모아 볼 수 있어요.</li>
+          <li>계정을 더 만들거나 이름·핸들·색을 바꾸려면 칩 옆 <b>✎ 편집</b>을 누르세요.</li>
+          <li>달력 칸을 탭하면 그날 릴스를 보고 바로 추가할 수 있어요.</li>
+          <li><b>릴스 그리드</b> 탭은 인스타 프로필처럼 3열로 보여 줘요.</li>
+          <li>사진은 올릴 때 자동으로 압축돼 이 기기에만 저장되고, 백업은 아래 버튼으로 해요.</li>
+        </ul>
+      </details>
 
       <button class="setting-btn" data-act="export">
         <span>백업 파일 내보내기 (.json)<small>계정·일정·압축된 썸네일이 모두 담겨요</small></span>
@@ -687,7 +698,7 @@ async function openSettings(){
       ${state.posts.some(p => p.sample) ? `<button class="setting-btn danger" data-act="clear-sample">
         <span>샘플 일정 지우기<small>처음 넣어 둔 예시 기록만 지워요</small></span><span class="chev">›</span></button>` : ''}
 
-      <p class="fineprint">모든 기록은 이 휴대폰 브라우저(IndexedDB)에만 저장되고 서버로 보내지 않아요.${quota?` 저장 공간 ${quota} 사용할 수 있어요.`:''} 폰을 바꾸거나 홈 화면 앱을 삭제하기 전에 백업 파일을 꼭 내보내 두세요.</p>
+      <p class="fineprint">모든 기록은 이 휴대폰 브라우저(IndexedDB)에만 저장되고 서버로 보내지 않아요.${quota?` 이 기기에서 저장 공간을 최대 ${quota}까지 쓸 수 있어요.`:''} 폰을 바꾸거나 홈 화면 앱을 삭제하기 전에 백업 파일을 꼭 내보내 두세요. 아이폰 사파리의 공유 버튼 → <b>홈 화면에 추가</b>로 앱처럼 열 수 있어요.</p>
     </div>
   `);
 }
