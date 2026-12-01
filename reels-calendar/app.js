@@ -210,7 +210,7 @@ function renderGrid(){
   const planned = all.filter(p => p.status !== 'done');
 
   $('#profileHead').innerHTML = `
-    <div class="avatar" style="--c:${acct ? acct.color : '#111315'};font-size:${acct?'18px':'13px'}">${acct ? escapeHtml(initialOf(acct)) : '전체'}</div>
+    <div class="avatar" style="--c:${acct ? acct.color : '#111315'};font-size:${acct?'18px':'11.5px'}">${acct ? escapeHtml(initialOf(acct)) : '전체'}</div>
     <div>
       <div class="ph-handle">${acct ? escapeHtml(acct.handle || acct.name) : '전체 계정'}</div>
       <div class="ph-sub">릴스 <b>${all.length}</b>개 · 완료 <b>${done.length}</b> · 예정 <b>${planned.length}</b></div>
