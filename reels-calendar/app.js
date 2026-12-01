@@ -132,7 +132,7 @@ function renderSampleNote(){
   el.classList.toggle('hidden', !show);
   if(show){
     const n = state.posts.filter(p => p.sample).length;
-    el.innerHTML = `<span>샘플 일정 ${n}개를 넣어 두었어요. ✎ 편집에서 계정 이름을 바꾸고 시작해 보세요.</span>
+    el.innerHTML = `<span>샘플 일정 ${n}개를 넣어 뒀어요</span>
       <button data-act="clear-sample">샘플 지우기</button>`;
   }
 }
