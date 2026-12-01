@@ -138,7 +138,7 @@
   /* ---------- mini pomodoro ---------- */
   .mini{
     position:relative;z-index:2;display:flex;align-items:center;gap:7px;margin-top:11px;
-    padding:6px 7px;border-radius:14px;background:rgba(255,255,255,.38);
+    padding:7px 8px;border-radius:14px;background:rgba(255,255,255,.38);
     border:1px solid rgba(255,255,255,.66);
   }
   .mini-play{
@@ -150,12 +150,10 @@
   }
   .mini-play:active{transform:scale(.92);}
   .mini-play svg{width:11px;height:11px;fill:currentColor;}
-  .mini-mid{flex:1;min-width:0;}
-  .mini-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
-  .mini-phase{font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#b06e88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .mini-digits{font-size:12.5px;font-weight:750;color:#6d3350;font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
+  .mini-phase{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.3px;color:#b06e88;white-space:nowrap;}
+  .mini-digits{flex:0 0 auto;font-size:12.5px;font-weight:750;color:#6d3350;font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
   body.break .mini-phase{color:#7a5bb8;}
-  .mini-line{height:2.5px;border-radius:99px;background:rgba(255,255,255,.78);margin-top:4px;overflow:hidden;}
+  .mini-line{flex:1 1 auto;min-width:24px;margin:0 2px;height:2.5px;border-radius:99px;background:rgba(255,255,255,.8);overflow:hidden;}
   .mini-line i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb492,#ff8fb2 55%,#c3a6ea);transition:width .3s linear;}
   body.break .mini-line i{background:linear-gradient(90deg,#cbb2f2,#b79ae9 55%,#f0a9c8);}
   .mini-skip{
@@ -440,13 +438,9 @@
         <svg id="icoPlay" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg>
         <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><rect x="7" y="5.2" width="3.6" height="13.6" rx="1.4"/><rect x="13.4" y="5.2" width="3.6" height="13.6" rx="1.4"/></svg>
       </button>
-      <div class="mini-mid">
-        <div class="mini-row">
-          <span class="mini-phase" id="miniPhase">집중 50분</span>
-          <span class="mini-digits" id="miniDigits">50:00</span>
-        </div>
-        <div class="mini-line"><i id="miniFill"></i></div>
-      </div>
+      <span class="mini-phase" id="miniPhase">집중 50분</span>
+      <span class="mini-digits" id="miniDigits">50:00</span>
+      <div class="mini-line"><i id="miniFill"></i></div>
       <button class="mini-skip" id="btnMiniSkip">건너뛰기</button>
       <button class="mini-gear" id="btnMiniSet" aria-label="타이머 설정">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
