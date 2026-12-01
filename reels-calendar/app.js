@@ -129,9 +129,9 @@ function renderToolbar(){
 function renderSampleNote(){
   const el = $('#sampleNote');
   const show = !!state.meta.sample && !state.meta.sampleNoteDismissed;
-  el.classList.toggle('hidden', !show);
-  if(show){
-    const n = state.posts.filter(p => p.sample).length;
+  const n = state.posts.filter(p => p.sample).length;
+  el.classList.toggle('hidden', !show || n === 0);
+  if(show && n > 0){
     el.innerHTML = `<span>샘플 일정 ${n}개를 넣어 뒀어요</span>
       <button data-act="clear-sample">샘플 지우기</button>`;
   }
@@ -789,6 +789,7 @@ async function importBackup(file, mode){
     memo: String(p.memo || ''),
     url: String(p.url || ''),
     thumb: typeof p.thumb === 'string' ? p.thumb : '',
+    sample: !!p.sample,
     createdAt: p.createdAt || Date.now(),
     updatedAt: p.updatedAt || Date.now()
   }));
@@ -807,7 +808,9 @@ async function importBackup(file, mode){
     state.posts = inPosts.slice();
     state.accountId = 'all';
     await metaSet('seeded', true);
-    await metaSet('sample', false);
+    state.meta.seeded = true;
+    state.meta.sample = state.posts.some(p => p.sample);
+    await metaSet('sample', state.meta.sample);
     closeSheet(); render();
     toast(`백업으로 교체했어요 · 계정 ${inAccounts.length}개, 릴스 ${inPosts.length}개`);
     return;
@@ -864,6 +867,7 @@ async function clearSample(){
   }
   if(state.accountId !== 'all' && !accountById(state.accountId)) state.accountId = 'all';
   await metaSet('sample', false);
+  state.meta.sample = false;
   closeSheet(); render();
   toast('샘플을 지웠어요');
 }
