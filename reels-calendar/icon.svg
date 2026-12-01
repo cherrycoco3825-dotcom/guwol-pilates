@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="릴스 캘린더">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2FD3B6"/>
+      <stop offset="1" stop-color="#0C8B77"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2FFFB"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="114" fill="url(#bg)"/>
+  <rect x="158" y="88" width="196" height="336" rx="34" fill="url(#card)"/>
+  <path d="M226 200 L226 312 L318 256 Z" fill="#0F9C86"/>
+  <circle cx="206" cy="376" r="9" fill="#0F9C86" opacity=".55"/>
+  <circle cx="256" cy="376" r="9" fill="#0F9C86" opacity=".8"/>
+  <circle cx="306" cy="376" r="9" fill="#0F9C86"/>
+</svg>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>릴스 캘린더</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="릴스 캘린더">
+<meta name="description" content="인스타 릴스 전용 멀티 계정 업로드 캘린더">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🎬</span>
+        <h1>릴스 캘린더</h1>
+      </div>
+      <button class="icon-btn" id="btnSettings" data-act="settings" aria-label="설정 및 백업">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a7.9 7.9 0 0 0 0-3l1.9-1.4-2-3.4-2.2.9a7.7 7.7 0 0 0-2.6-1.5L14.1.9h-4l-.4 2.2A7.7 7.7 0 0 0 7 4.6l-2.2-.9-2 3.4L4.7 8.5a7.9 7.9 0 0 0 0 3l-1.9 1.4 2 3.4 2.2-.9a7.7 7.7 0 0 0 2.6 1.5l.4 2.2h4l.4-2.2a7.7 7.7 0 0 0 2.6-1.5l2.2.9 2-3.4-1.8-1.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="account-bar" id="accountBar" role="tablist" aria-label="계정 선택"></div>
+  </header>
+
+  <main class="main">
+    <div class="month-row">
+      <div class="month-nav">
+        <button class="nav-btn" data-act="prev-month" aria-label="이전 달">‹</button>
+        <button class="month-label" id="monthLabel" data-act="this-month" title="이번 달로 이동">2026년 12월</button>
+        <button class="nav-btn" data-act="next-month" aria-label="다음 달">›</button>
+      </div>
+      <button class="add-btn" data-act="add">+ 업로드 계획 추가</button>
+    </div>
+
+    <div class="segmented" id="viewToggle" role="tablist" aria-label="보기 방식">
+      <button data-act="view" data-view="calendar" class="active" role="tab">달력</button>
+      <button data-act="view" data-view="grid" role="tab">릴스 그리드</button>
+    </div>
+
+    <div class="sample-note hidden" id="sampleNote"></div>
+
+    <section class="view" id="calendarView">
+      <div class="week-head" aria-hidden="true">
+        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend" id="legend"></div>
+      <p class="month-hint hidden" id="monthHint"></p>
+    </section>
+
+    <section class="view hidden" id="gridView">
+      <div class="profile-head" id="profileHead"></div>
+      <div class="filter-tabs" id="filterTabs"></div>
+      <div class="reel-grid" id="reelGrid"></div>
+      <div class="empty-state hidden" id="gridEmpty"></div>
+    </section>
+  </main>
+</div>
+
+<div id="sheetRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;text-align:center">이 앱은 자바스크립트가 필요해요. Safari 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
