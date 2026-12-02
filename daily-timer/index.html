@@ -53,23 +53,23 @@
     border-radius:0 0 36px 36px;
     overflow:hidden;
     background:
-      radial-gradient(125% 78% at 90% -10%, rgba(255,216,196,.98) 0%, rgba(255,216,196,0) 58%),
-      radial-gradient(95% 62% at 4% 4%, rgba(255,166,199,.95) 0%, rgba(255,166,199,0) 62%),
-      radial-gradient(120% 80% at 62% 112%, rgba(211,172,246,.98) 0%, rgba(211,172,246,0) 62%),
-      linear-gradient(158deg,#ffb0c6 0%,#fb93b5 26%,#f37fa9 50%,#e78cc5 76%,#d3a2ee 100%);
+      radial-gradient(120% 74% at 92% -12%, rgba(255,203,176,.95) 0%, rgba(255,203,176,0) 56%),
+      radial-gradient(95% 62% at 2% 2%, rgba(255,150,188,.92) 0%, rgba(255,150,188,0) 60%),
+      radial-gradient(120% 80% at 62% 114%, rgba(199,158,242,.96) 0%, rgba(199,158,242,0) 60%),
+      linear-gradient(158deg,#ffa5bf 0%,#fb87ae 24%,#f26e9f 48%,#e178ba 74%,#c48fe9 100%);
     box-shadow:0 30px 60px -34px rgba(185,70,120,.6);
   }
   .stage::before{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:
-      radial-gradient(36% 24% at 84% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
-      radial-gradient(28% 18% at 6% 46%, rgba(255,255,255,.4), rgba(255,255,255,0) 72%),
-      radial-gradient(42% 26% at 72% 96%, rgba(255,212,232,.55), rgba(255,212,232,0) 74%);
+      radial-gradient(34% 22% at 84% 6%, rgba(255,255,255,.32), rgba(255,255,255,0) 70%),
+      radial-gradient(26% 16% at 6% 44%, rgba(255,255,255,.22), rgba(255,255,255,0) 72%),
+      radial-gradient(40% 24% at 72% 96%, rgba(255,206,230,.34), rgba(255,206,230,0) 74%);
     filter:blur(7px);
   }
   .stage::after{
     content:"";position:absolute;left:-18%;right:-18%;bottom:-120px;height:220px;pointer-events:none;
-    background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0));
+    background:radial-gradient(closest-side,rgba(255,255,255,.32),rgba(255,255,255,0));
     filter:blur(18px);
   }
   .stage .wrap{position:relative;z-index:2;}
@@ -370,7 +370,7 @@
   .r-bg{fill:none;stroke:rgba(226,152,182,.3);stroke-width:4.5;}
   .r-fg{fill:none;stroke:url(#ringGrad);stroke-width:4.5;stroke-linecap:round;transition:stroke-dashoffset .45s var(--ease);}
   .blk.done .r-bg{stroke:rgba(226,152,182,.2);}
-  .ring .ico{display:grid;place-items:center;width:44%;height:44%;}
+  .ring .ico{display:grid;place-items:center;width:49%;height:49%;}
   .ring .ico svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(175,70,120,.3));}
   .ring .rp{
     position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
@@ -445,9 +445,9 @@
     transition:background .2s,border-color .2s,transform .16s var(--ease),box-shadow .2s;
   }
   .check:active{transform:scale(.9);}
-  .check svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s var(--ease);}
+  .check svg{width:13px;height:13px;opacity:.26;transform:scale(.86);transition:opacity .18s,transform .18s var(--ease);}
   .blk.done .check{border-color:rgba(255,150,190,.9);background:linear-gradient(150deg,#fff,#ffe4ef);box-shadow:0 10px 18px -12px rgba(150,50,90,.9),inset 0 1px 0 #fff;}
-  .blk.done .check svg{opacity:1;transform:scale(1);}
+  .blk.done .check svg{opacity:1;transform:scale(1);color:#e0486f;}
 
   .empty{padding:24px 10px;text-align:center;font-size:12.5px;color:var(--ink-faint);font-weight:650;}
   .empty b{color:#b5698a;}
