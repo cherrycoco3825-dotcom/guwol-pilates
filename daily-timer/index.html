@@ -35,11 +35,12 @@
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
-    background:#fdf2f6;
+    background:#fbe7f1;
     background-image:
-      radial-gradient(90% 55% at 100% 0%, #f4e5fc 0%, rgba(244,229,252,0) 62%),
-      radial-gradient(80% 50% at 0% 26%, #ffe7ef 0%, rgba(255,231,239,0) 66%),
-      linear-gradient(180deg,#fdf0f5 0%,#fcf1f8 46%,#f8effc 100%);
+      radial-gradient(90% 55% at 100% 0%, #f0ddfd 0%, rgba(240,221,253,0) 62%),
+      radial-gradient(80% 50% at 0% 22%, #ffdfec 0%, rgba(255,223,236,0) 66%),
+      radial-gradient(70% 40% at 50% 108%, #ece0fd 0%, rgba(236,224,253,0) 70%),
+      linear-gradient(180deg,#fdeaf3 0%,#fbe9f4 46%,#f4ebfd 100%);
     background-attachment:fixed;
     padding:0 0 calc(env(safe-area-inset-bottom) + 26px);
   }
@@ -330,7 +331,7 @@
   .head-tools{display:flex;align-items:center;gap:9px;}
   .donut{position:relative;width:42px;height:42px;flex:0 0 auto;}
   .donut svg{transform:rotate(-90deg);}
-  .donut .d-bg{fill:none;stroke:rgba(255,255,255,.7);stroke-width:5;}
+  .donut .d-bg{fill:none;stroke:rgba(226,152,182,.28);stroke-width:5;}
   .donut .d-fg{fill:none;stroke:url(#donutGrad);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease);}
   .donut span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:850;color:#8a4a63;font-variant-numeric:tabular-nums;}
 
@@ -366,8 +367,9 @@
   /* ring + icon */
   .ring{position:relative;flex:0 0 auto;display:grid;place-items:center;}
   .r-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
-  .r-bg{fill:none;stroke:rgba(255,255,255,.72);stroke-width:4.5;}
+  .r-bg{fill:none;stroke:rgba(226,152,182,.3);stroke-width:4.5;}
   .r-fg{fill:none;stroke:url(#ringGrad);stroke-width:4.5;stroke-linecap:round;transition:stroke-dashoffset .45s var(--ease);}
+  .blk.done .r-bg{stroke:rgba(226,152,182,.2);}
   .ring .ico{display:grid;place-items:center;width:44%;height:44%;}
   .ring .ico svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(175,70,120,.3));}
   .ring .rp{
@@ -420,15 +422,15 @@
   }
   .check{
     -webkit-appearance:none;appearance:none;cursor:pointer;flex:0 0 auto;
-    width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.98);
-    background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.62));
-    box-shadow:0 8px 16px -12px rgba(150,50,90,.85),inset 0 1px 0 #fff;
+    width:27px;height:27px;border-radius:50%;border:1px solid rgba(232,168,195,.75);
+    background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,246,250,.85));
+    box-shadow:0 8px 16px -11px rgba(150,50,90,.85),inset 0 1px 0 #fff;
     display:grid;place-items:center;padding:0;color:#e0486f;
     transition:background .2s,border-color .2s,transform .16s var(--ease),box-shadow .2s;
   }
   .check:active{transform:scale(.9);}
   .check svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s var(--ease);}
-  .blk.done .check{background:linear-gradient(150deg,#fff,#ffe6f0);box-shadow:0 10px 18px -12px rgba(150,50,90,.9),inset 0 1px 0 #fff;}
+  .blk.done .check{border-color:rgba(255,150,190,.9);background:linear-gradient(150deg,#fff,#ffe4ef);box-shadow:0 10px 18px -12px rgba(150,50,90,.9),inset 0 1px 0 #fff;}
   .blk.done .check svg{opacity:1;transform:scale(1);}
 
   .empty{padding:24px 10px;text-align:center;font-size:12.5px;color:var(--ink-faint);font-weight:650;}
@@ -554,6 +556,10 @@
     max-width:86vw;text-align:center;
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
+  @media (min-width:620px){
+    body{padding-top:26px;}
+    .stage{max-width:466px;margin:0 auto;border-radius:38px;}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
 </head>
