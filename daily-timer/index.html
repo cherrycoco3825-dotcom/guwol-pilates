@@ -227,7 +227,7 @@
 
   .mini-play{
     -webkit-appearance:none;appearance:none;border:1px solid #fff;cursor:pointer;
-    position:relative;z-index:3;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;color:#e0486f;
+    position:relative;z-index:3;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#e0486f;
     background:
       radial-gradient(120% 100% at 30% 0%, #ffffff 0%, #fff4f9 52%, #ffe3ee 100%);
     box-shadow:
@@ -1191,7 +1191,7 @@
   }
 
   /* ---------------- dial (visual timer) ---------------- */
-  var DIAL_R = 74, DIAL_C = 120;
+  var DIAL_R = 78, DIAL_C = 120;
   function dialPoint(deg, r){
     var a = (deg - 90) * Math.PI / 180;
     return [DIAL_C + r * Math.cos(a), DIAL_C + r * Math.sin(a)];
