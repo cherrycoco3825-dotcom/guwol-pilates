@@ -169,6 +169,23 @@
     display:grid;place-items:center;
   }
   .mini-gear svg{width:13px;height:13px;}
+  .mini-play.auto{
+    background:rgba(255,255,255,.74);color:#c1859f;
+    border:1px solid rgba(255,255,255,.95);box-shadow:none;
+  }
+  .mini-play.auto svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;}
+  .mini-wait{
+    display:none;flex:1 1 auto;min-width:0;
+    font-size:10.5px;font-weight:650;letter-spacing:-.2px;color:#a06a83;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .mini-wait b{color:#743a56;font-weight:750;}
+  .mini.waiting .mini-wait{display:block;}
+  .mini.waiting .mini-phase,
+  .mini.waiting .mini-digits,
+  .mini.waiting .mini-line,
+  .mini.waiting .mini-skip{display:none;}
+  .set-row .lbl small{display:block;font-size:9.5px;font-weight:600;color:#bb93a6;margin-top:2px;letter-spacing:-.1px;}
 
   .settings{
     position:relative;z-index:2;margin-top:10px;padding:12px;border-radius:14px;
@@ -433,21 +450,27 @@
       <span class="v" id="nextText">—</span>
     </div>
 
-    <div class="mini" aria-label="집중 타이머">
+    <div class="mini" id="mini" aria-label="집중 타이머">
       <button class="mini-play" id="btnMiniPlay" aria-label="타이머 시작">
         <svg id="icoPlay" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg>
         <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><rect x="7" y="5.2" width="3.6" height="13.6" rx="1.4"/><rect x="13.4" y="5.2" width="3.6" height="13.6" rx="1.4"/></svg>
+        <svg id="icoAuto" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.9V12l2.9 1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <span class="mini-phase" id="miniPhase">집중 50분</span>
       <span class="mini-digits" id="miniDigits">50:00</span>
       <div class="mini-line"><i id="miniFill"></i></div>
+      <span class="mini-wait" id="miniWait"></span>
       <button class="mini-skip" id="btnMiniSkip">건너뛰기</button>
-      <button class="mini-gear" id="btnMiniSet" aria-label="타이머 설정">
+      <button class="mini-gear" id="btnMiniSet" aria-label="타이머 설정" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
       </button>
     </div>
 
     <div class="settings" id="settings" hidden>
+      <div class="set-row">
+        <span class="lbl">시계 자동 모드<small>일정 시작 시각에 맞춰 저절로 흘러가요</small></span>
+        <button class="switch" id="modeSwitch" role="switch" aria-checked="true" aria-label="시계 자동 모드"><i></i></button>
+      </div>
       <div class="set-row">
         <span class="lbl">집중 시간</span>
         <div class="stepper">
@@ -464,7 +487,7 @@
           <button data-step="break:5" aria-label="휴식 시간 늘리기">+</button>
         </div>
       </div>
-      <p class="hint">기본은 50분 집중 · 10분 휴식이에요</p>
+      <p class="hint">자동 모드는 이 집중 + 휴식 주기로 돌아가요</p>
     </div>
   </section>
 
@@ -566,6 +589,7 @@
     blocks: [],
     focus: 50,
     brk: 10,
+    mode: "auto",         /* auto = 시계에 맞춰 자동 · manual = 직접 시작 */
     muted: false,
     fired: {},            /* { "2026-12-02": ["id|start", ...] } */
     notifBarHidden: false
@@ -577,7 +601,8 @@
     totalMs: 50 * 60000,
     leftMs: 50 * 60000,
     endAt: 0,
-    tickId: null
+    tickId: null,
+    autoKey: null         /* {blockId, phaseStart} 마지막으로 본 자동 단계 */
   };
 
   var el = {
@@ -599,12 +624,16 @@
     btnMiniPlay: document.getElementById("btnMiniPlay"),
     icoPlay: document.getElementById("icoPlay"),
     icoPause: document.getElementById("icoPause"),
+    icoAuto: document.getElementById("icoAuto"),
+    mini: document.getElementById("mini"),
     miniPhase: document.getElementById("miniPhase"),
     miniDigits: document.getElementById("miniDigits"),
     miniFill: document.getElementById("miniFill"),
+    miniWait: document.getElementById("miniWait"),
     btnMiniSkip: document.getElementById("btnMiniSkip"),
     btnMiniSet: document.getElementById("btnMiniSet"),
     settings: document.getElementById("settings"),
+    modeSwitch: document.getElementById("modeSwitch"),
     focusVal: document.getElementById("focusVal"),
     breakVal: document.getElementById("breakVal"),
     notifBar: document.getElementById("notifBar"),
@@ -692,6 +721,7 @@
         blocks: state.blocks,
         focus: state.focus,
         brk: state.brk,
+        mode: state.mode,
         muted: state.muted,
         fired: state.fired,
         notifBarHidden: state.notifBarHidden
@@ -721,6 +751,7 @@
       });
       state.focus = clamp(parseInt(d.focus, 10) || 50, 5, 120);
       state.brk = clamp(parseInt(d.brk, 10) || 10, 5, 60);
+      state.mode = (d.mode === "manual") ? "manual" : "auto";
       state.muted = !!d.muted;
       state.fired = (d.fired && typeof d.fired === "object") ? d.fired : {};
       state.notifBarHidden = !!d.notifBarHidden;
@@ -883,7 +914,61 @@
   }
 
   /* ---------------- render : mini timer ---------------- */
+  /* 시계 자동 모드 : 진행 중인 타임블록의 시작 시각부터 지금까지의 경과로
+     집중+휴식 주기를 계산한다. 새로고침·재방문해도 시계 기준이라 바로 맞는다. */
+  function autoSnapshot(now){
+    var cur = currentBlock(now);
+    if (!cur) return null;
+    var base = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var sMs = base + toMin(cur.start) * 60000;
+    var eMs = base + toMin(cur.end) * 60000;
+    var focusMs = state.focus * 60000;
+    var brkMs = state.brk * 60000;
+    var cycle = Math.max(60000, focusMs + brkMs);
+    var elapsed = now.getTime() - sMs;
+    if (elapsed < 0) elapsed = 0;
+    var idx = Math.floor(elapsed / cycle);
+    var inCycle = elapsed - idx * cycle;
+    var phase, pStart, pEnd;
+    if (inCycle < focusMs){
+      phase = "focus";
+      pStart = sMs + idx * cycle;
+      pEnd = Math.min(pStart + focusMs, eMs);   /* 블록이 짧으면 블록 끝까지 */
+    }else{
+      phase = "break";
+      pStart = sMs + idx * cycle + focusMs;
+      pEnd = Math.min(pStart + brkMs, eMs);
+    }
+    return {
+      block: cur,
+      phase: phase,
+      startMs: sMs,
+      endMs: eMs,
+      phaseStart: pStart,
+      totalMs: Math.max(0, pEnd - pStart),
+      leftMs: Math.max(0, pEnd - now.getTime()),
+      key: cur.id + "|" + pStart
+    };
+  }
+
   function renderMini(){
+    if (state.mode === "auto") renderAutoMini();
+    else renderManualMini();
+    el.focusVal.textContent = state.focus + "분";
+    el.breakVal.textContent = state.brk + "분";
+    el.modeSwitch.setAttribute("aria-checked", state.mode === "auto" ? "true" : "false");
+    el.btnMute.setAttribute("aria-pressed", state.muted ? "false" : "true");
+    el.btnMute.setAttribute("aria-label", state.muted ? "알림음 켜기" : "알림음 끄기");
+    el.spkOn.style.display = state.muted ? "none" : "";
+    el.spkOff.style.display = state.muted ? "" : "none";
+  }
+
+  function renderManualMini(){
+    el.mini.classList.remove("auto", "waiting");
+    el.btnMiniPlay.classList.remove("auto");
+    el.icoAuto.style.display = "none";
+    el.miniWait.textContent = "";
+    el.btnMiniSkip.hidden = false;
     el.miniDigits.textContent = mmss(timer.leftMs);
     el.miniPhase.textContent = (timer.phase === "break" ? "휴식 " : "집중 ") +
       (timer.phase === "break" ? state.brk : state.focus) + "분";
@@ -894,15 +979,44 @@
     el.btnMiniSkip.textContent = timer.phase === "break" ? "집중 시작" : "건너뛰기";
     var prog = timer.totalMs > 0 ? clamp((timer.totalMs - timer.leftMs) / timer.totalMs, 0, 1) : 0;
     el.miniFill.style.width = (prog * 100).toFixed(2) + "%";
-    el.focusVal.textContent = state.focus + "분";
-    el.breakVal.textContent = state.brk + "분";
-    el.btnMute.setAttribute("aria-pressed", state.muted ? "false" : "true");
-    el.btnMute.setAttribute("aria-label", state.muted ? "알림음 켜기" : "알림음 끄기");
-    el.spkOn.style.display = state.muted ? "none" : "";
-    el.spkOff.style.display = state.muted ? "" : "none";
     document.title = timer.running
       ? (mmss(timer.leftMs) + " · " + (timer.phase === "break" ? "휴식" : "집중"))
       : "핑크 루틴";
+  }
+
+  function renderAutoMini(snap, now){
+    snap = (snap === undefined) ? autoSnapshot(now || new Date()) : snap;
+    el.mini.classList.add("auto");
+    el.btnMiniPlay.classList.add("auto");
+    el.icoPlay.style.display = "none";
+    el.icoPause.style.display = "none";
+    el.icoAuto.style.display = "";
+    el.btnMiniPlay.setAttribute("aria-label", "시계 자동 모드 · 누르면 설정");
+    el.btnMiniSkip.hidden = true;
+
+    if (!snap){
+      el.mini.classList.add("waiting");
+      document.body.classList.remove("break");
+      var nb = nextBlock(new Date());
+      if (nb){
+        el.miniWait.innerHTML = (nb.tomorrow ? "내일 " : "다음 일정 ") +
+          "<b>" + esc(nb.block.start) + " " + esc(nb.block.name) + "</b> 시작 시 자동 시작";
+      }else{
+        el.miniWait.textContent = "오늘은 남은 일정이 없어요";
+      }
+      document.title = "핑크 루틴";
+      return;
+    }
+
+    el.mini.classList.remove("waiting");
+    el.miniWait.textContent = "";
+    var totalMin = Math.max(1, Math.round(snap.totalMs / 60000));
+    el.miniPhase.textContent = (snap.phase === "break" ? "휴식 " : "집중 ") + totalMin + "분";
+    el.miniDigits.textContent = mmss(snap.leftMs);
+    var prog = snap.totalMs > 0 ? clamp((snap.totalMs - snap.leftMs) / snap.totalMs, 0, 1) : 0;
+    el.miniFill.style.width = (prog * 100).toFixed(2) + "%";
+    document.body.classList.toggle("break", snap.phase === "break");
+    document.title = mmss(snap.leftMs) + " · " + (snap.phase === "break" ? "휴식" : "집중");
   }
 
   function renderAll(){
@@ -965,13 +1079,16 @@
   }
 
   /* ---------------- banner + notification ---------------- */
-  function showBanner(block){
-    el.bannerTitle.textContent = block.start + " " + block.name;
-    el.bannerSub.textContent = "시작 시간이에요!";
+  function showBannerMsg(title, sub){
+    el.bannerTitle.textContent = title;
+    el.bannerSub.textContent = sub;
     el.banner.classList.add("show");
     el.banner.setAttribute("aria-hidden", "false");
     clearTimeout(bannerId);
     bannerId = setTimeout(hideBanner, 9000);
+  }
+  function showBanner(block){
+    showBannerMsg(block.start + " " + block.name, "시작 시간이에요!");
   }
   function hideBanner(){
     el.banner.classList.remove("show");
@@ -1062,6 +1179,7 @@
   }
 
   function start(){
+    if (state.mode !== "manual") return;
     if (timer.running) return;
     audioCtx();
     if (timer.leftMs <= 0) timer.leftMs = timer.totalMs;
@@ -1185,9 +1303,58 @@
   }
 
   /* ---------------- tick ---------------- */
+  function autoTick(){
+    var now = new Date();
+    var snap = autoSnapshot(now);
+    syncAutoPhase(snap, now);
+    renderAutoMini(snap, now);
+  }
+
+  /* 자동 모드에서 집중 ↔ 휴식이 넘어가는 순간 배너·알림음으로 알려준다.
+     앱을 닫았다 열었을 때는 timer.autoKey 가 비어 있어 지난 전환은 울리지 않는다. */
+  function syncAutoPhase(snap, now){
+    if (!snap){ timer.autoKey = null; return; }
+    var prev = timer.autoKey;
+    timer.autoKey = {blockId: snap.block.id, phaseStart: snap.phaseStart};
+    if (!prev) return;                                   /* 첫 관찰 */
+    if (prev.blockId !== snap.block.id) return;           /* 블록 시작 알림이 따로 있음 */
+    if (snap.phaseStart <= prev.phaseStart) return;       /* 같은 단계이거나 뒤로 감 */
+    if (document.hidden) return;                          /* 화면 밖에서는 조용히 */
+    if (Math.abs(now.getTime() - snap.phaseStart) > 90000) return;
+    if (snap.phase === "break"){
+      showBannerMsg("휴식 시간이에요", snap.block.name + " · " + state.brk + "분 쉬어가요");
+      toast("휴식 " + state.brk + "분 시작");
+    }else{
+      showBannerMsg("다시 집중!", snap.block.name + " · " + state.focus + "분 집중해요");
+      toast("집중 " + state.focus + "분 시작");
+    }
+    chime("timer");
+    buzz();
+    phaseNotify(snap);
+  }
+
+  function phaseNotify(snap){
+    if (!notifySupported()) return;
+    try{
+      if (Notification.permission !== "granted") return;
+      var isBreak = snap.phase === "break";
+      var n = new Notification(
+        isBreak ? ("휴식 " + state.brk + "분 · " + snap.block.name)
+                : ("집중 " + state.focus + "분 · " + snap.block.name),
+        {
+          body: isBreak ? "잠깐 일어나서 쉬어가요" : "다시 집중해 볼까요?",
+          icon: "apple-touch-icon.png",
+          tag: "pinkroutine-phase"
+        }
+      );
+      n.onclick = function(){ try{ window.focus(); }catch(e){} n.close(); };
+    }catch(e){}
+  }
+
   function tick(){
     renderNow();
     checkAlerts();
+    if (state.mode === "auto") autoTick();
     if (listSig(new Date()) !== lastListSig) renderList();
   }
 
@@ -1197,13 +1364,48 @@
     document.removeEventListener("pointerdown", once);
   }, {passive:true});
 
-  el.btnMiniPlay.addEventListener("click", function(){ timer.running ? pause() : start(); });
-  el.btnMiniSkip.addEventListener("click", skip);
-
-  el.btnMiniSet.addEventListener("click", function(){
+  function toggleSettings(){
     var open = el.settings.hasAttribute("hidden");
     if (open) el.settings.removeAttribute("hidden"); else el.settings.setAttribute("hidden", "");
     el.btnMiniSet.setAttribute("aria-pressed", open ? "true" : "false");
+  }
+
+  el.btnMiniPlay.addEventListener("click", function(){
+    if (state.mode === "auto"){ toggleSettings(); return; }
+    timer.running ? pause() : start();
+  });
+  el.btnMiniSkip.addEventListener("click", function(){
+    if (state.mode !== "manual") return;
+    skip();
+  });
+
+  el.btnMiniSet.addEventListener("click", toggleSettings);
+
+  el.modeSwitch.addEventListener("click", function(){
+    if (state.mode === "auto"){
+      state.mode = "manual";
+      timer.phase = "focus";
+      timer.totalMs = phaseMs("focus");
+      timer.leftMs = timer.totalMs;
+      timer.running = false;
+      timer.endAt = 0;
+      timer.autoKey = null;
+      ensureTick();
+      save();
+      renderMini();
+      toast("수동 타이머로 바꿨어요 · 재생을 눌러 시작해요");
+    }else{
+      state.mode = "auto";
+      timer.running = false;
+      timer.endAt = 0;
+      timer.autoKey = null;
+      ensureTick();
+      var s = autoSnapshot(new Date());
+      if (s) timer.autoKey = {blockId: s.block.id, phaseStart: s.phaseStart};
+      save();
+      renderMini();
+      toast("시계 자동 모드 · 지금 시각에 맞춰 흘러가요");
+    }
   });
 
   el.settings.addEventListener("click", function(e){
@@ -1329,6 +1531,10 @@
   rolloverIfNewDay();
   timer.totalMs = phaseMs("focus");
   timer.leftMs = timer.totalMs;
+  if (state.mode === "auto"){
+    var bootSnap = autoSnapshot(new Date());
+    if (bootSnap) timer.autoKey = {blockId: bootSnap.block.id, phaseStart: bootSnap.phaseStart};
+  }
   renderAll();
   refreshNotifBar();
   setInterval(tick, 1000);
