@@ -324,7 +324,7 @@
 
   /* ---------- main / list ---------- */
   .main{padding-top:0;margin-top:-30px;}
-  .list{padding:17px 15px 15px;margin-bottom:16px;}
+  .list{padding:17px 15px 15px;margin-bottom:16px;background:linear-gradient(155deg,rgba(255,252,254,.74),rgba(252,240,249,.54));}
   .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px;position:relative;z-index:2;}
   .list-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.3px;color:#5a2740;}
   .list-head .rate{margin:3px 0 0;font-size:11.5px;font-weight:650;color:var(--ink-soft);}
@@ -403,6 +403,21 @@
   .blocks.grid .blk .check{position:absolute;top:9px;right:9px;width:26px;height:26px;}
   .blocks.grid .blk .badge{position:absolute;top:10px;left:9px;}
 
+  .blocks.grid .add-tile{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+    border:1.5px dashed rgba(226,150,185,.55);
+    background:linear-gradient(155deg,rgba(255,255,255,.42),rgba(255,244,249,.26));
+    box-shadow:none;color:#b5698a;min-height:164px;cursor:pointer;
+  }
+  .add-tile .add-plus{
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    font-size:23px;font-weight:500;line-height:1;color:#d1577f;
+    background:linear-gradient(150deg,#fff,rgba(255,238,246,.92));
+    border:1px solid rgba(255,255,255,.98);
+    box-shadow:0 10px 18px -12px rgba(150,50,90,.7),inset 0 1px 0 #fff;
+  }
+  .add-tile .add-txt{font-size:11.5px;font-weight:750;letter-spacing:-.2px;}
+
   /* list layout */
   .blocks.list .blk{display:flex;align-items:center;gap:11px;padding:10px 11px;}
   .blocks.list .blk .ring{width:38px;height:38px;}
@@ -412,6 +427,7 @@
   .blocks.list .blk .tm .dash{margin:0 2px;opacity:.6;}
   .blocks.list .blk .meta{margin-top:1px;font-size:9.5px;font-weight:600;color:#bb9aab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .blocks.list .blk .ring .rp{display:none;}
+  .blocks.list .badge{display:none;}
 
   .blk.done .nm{color:#a98da0;text-decoration:line-through;text-decoration-color:rgba(169,141,160,.7);}
 
@@ -422,8 +438,8 @@
   }
   .check{
     -webkit-appearance:none;appearance:none;cursor:pointer;flex:0 0 auto;
-    width:27px;height:27px;border-radius:50%;border:1px solid rgba(232,168,195,.75);
-    background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,246,250,.85));
+    width:27px;height:27px;border-radius:50%;border:1px solid rgba(232,158,190,.7);
+    background:linear-gradient(150deg,#fff,rgba(255,238,246,.95));
     box-shadow:0 8px 16px -11px rgba(150,50,90,.85),inset 0 1px 0 #fff;
     display:grid;place-items:center;padding:0;color:#e0486f;
     transition:background .2s,border-color .2s,transform .16s var(--ease),box-shadow .2s;
@@ -1130,7 +1146,7 @@
     el.emptyMsg.hidden = total > 0;
     el.blockList.className = "blocks " + (state.view === "list" ? "list" : "grid");
 
-    el.blockList.innerHTML = state.blocks.map(function(b){
+    var html = state.blocks.map(function(b){
       var s = toMin(b.start), e = toMin(b.end);
       var isCur = cur && cur.id === b.id;
       var isPast = e <= m && !isCur;
@@ -1163,6 +1179,12 @@
         '</button>' +
       '</li>';
     }).join("");
+
+    if (state.view !== "list" && state.blocks.length % 2 === 1){
+      html += '<li class="blk tap add-tile" data-add="1" role="button" tabindex="0">' +
+        '<span class="add-plus">+</span><span class="add-txt">일정 추가</span></li>';
+    }
+    el.blockList.innerHTML = html;
 
     lastListSig = listSig(now);
   }
@@ -1778,6 +1800,7 @@
   el.blockList.addEventListener("click", function(e){
     var li = e.target.closest(".blk");
     if (!li) return;
+    if (li.getAttribute("data-add")){ openSheet(null); return; }
     var id = li.getAttribute("data-id");
     var block = state.blocks.filter(function(b){ return b.id === id; })[0];
     if (!block) return;
