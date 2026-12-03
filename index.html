@@ -683,6 +683,13 @@ var App = (function () {
     }
     if (!m.passStart) m.passStart = addMonthsYm(m.since, 6);
     if (!m.passEnd) m.passEnd = addMonthsYm(m.passStart, 6);
+    var curYm = ymOf(todayYmd()).replace('-', '.');
+    var guard = 0;
+    while (m.passEnd < curYm && guard < 24) {
+      m.passStart = addMonthsYm(m.passStart, 6);
+      m.passEnd = addMonthsYm(m.passEnd, 6);
+      guard++;
+    }
     if (!m.phone) m.phone = '010-****-****';
     return m;
   }
@@ -1593,7 +1600,7 @@ var App = (function () {
       return '<div class="alert-grp">' + g + '</div>' + items.map(function (a) {
         return '<div class="alert' + (a.unread ? '' : ' read') + '">'
           + '<span class="adot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ic[a.type] || ic.notice) + '</svg></span>'
-          + '<div class="alert-main"><b>' + esc(a.title) + '</b><p>' + esc(a.body) + '</p><span class="t">' + esc(a.time) + '</span></span>'
+          + '<div class="alert-main"><b>' + esc(a.title) + '</b><p>' + esc(a.body) + '</p><span class="t">' + esc(a.time) + '</span></div>'
           + '</div>';
       }).join('');
     }).join('');
