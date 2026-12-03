@@ -59,10 +59,11 @@ main{flex:1;position:relative;overflow:hidden}
 .hero-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.14)}
 .hero-btn:active{background:rgba(255,255,255,.26)}
 .hero-sum{margin-top:14px;font-size:11.5px;color:rgba(255,255,255,.86);letter-spacing:-.1px}
-.hrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.hrow{display:flex;align-items:center;flex-wrap:wrap;gap:7px 8px;margin-bottom:7px}
 .hdate{font-size:11.5px;color:rgba(255,255,255,.82);letter-spacing:-.1px}
 .hpill{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);font-size:10px;color:#fff;letter-spacing:-.2px}
 .hpill i{display:block;width:5px;height:5px;border-radius:50%;background:#8CF0BC}
+.hpill.alt{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);letter-spacing:-.1px}
 .hero-sum b{display:block;font-size:19px;font-weight:700;color:#fff;letter-spacing:-.4px;margin-bottom:2px}
 .hsub{display:block;font-size:11.5px;color:rgba(255,255,255,.86);letter-spacing:-.1px}
 
@@ -114,6 +115,13 @@ main{flex:1;position:relative;overflow:hidden}
 .cell.out .dot{background:#DCDEE8}
 .cell:active .num{background:#EEF0F9}
 
+/* 지난 날짜 — 숫자·점 모두 연한 회색 */
+.cell.past .num{color:#C3C7D3}
+.cell.past.sun .num,.cell.past.sat .num{color:#C3C7D3}
+.cell.past .dot{background:#DFE2EB}
+.cell.past.sel .num,.cell.past.sel.sun .num,.cell.past.sel.sat .num{background:#EDEFF6;color:#7E8393;font-weight:700;box-shadow:none}
+.cell.past:active .num{background:#F2F3F9}
+
 .week-row{display:flex;align-items:center;padding-bottom:2px}
 .week-cells{flex:1;display:grid;grid-template-columns:repeat(7,1fr)}
 .wkbtn{width:24px;flex:0 0 24px;height:60px;display:flex;align-items:center;justify-content:center;color:#B9BDC9}
@@ -124,6 +132,7 @@ main{flex:1;position:relative;overflow:hidden}
 .wcell.sat .wd{color:#8FAEF8}
 .wcell .num{width:34px;height:34px;font-size:16px}
 .wcell .dot{margin-top:0}
+.wcell.past .wd,.wcell.past.sun .wd,.wcell.past.sat .wd{color:#C3C7D3}
 
 /* ---------- day bar ---------- */
 .daybar{display:flex;align-items:center;gap:8px;padding:10px 18px 9px;font-size:12px;color:#8E92A0;background:#fff}
@@ -340,6 +349,64 @@ main{flex:1;position:relative;overflow:hidden}
   .month{font-size:17px}
 }
 
+/* ---------- 이번 달 출석 현황 카드 ---------- */
+.mstat{margin:0 16px 4px;border:1px solid #EFF0F7;border-radius:18px;padding:16px;background:#fff}
+.mstat-h{display:flex;align-items:flex-start;gap:10px}
+.mstat-h .tt b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.3px}
+.mstat-h .tt span{display:block;font-size:11.5px;color:#9BA0AF;margin-top:4px;letter-spacing:-.2px}
+.mstat-h .rate{margin-left:auto;text-align:right;line-height:1}
+.mstat-h .rate b{font-size:25px;color:#4C58D8;letter-spacing:-1.2px}
+.mstat-h .rate span{display:block;font-size:10.5px;color:#9BA0AF;margin-top:5px}
+.mtrack{height:8px;border-radius:4px;background:#F0F2FA;margin:14px 0;overflow:hidden}
+.mtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8D98F8,#6F7DF3)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.mgrid div{background:#F8F9FD;border-radius:12px;padding:9px 4px}
+.mgrid b{display:block;font-size:16px;font-weight:700;letter-spacing:-.4px}
+.mgrid span{display:block;font-size:10.5px;color:#8E92A0;margin-top:3px;letter-spacing:-.2px}
+.mgrid .c-done b{color:#2E9E68}
+.mgrid .c-cancel b{color:#C0862F}
+.mstat .mfoot{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#9BA0AF;margin-top:12px;padding-top:11px;border-top:1px solid #F3F4FA;letter-spacing:-.2px}
+.mstat .mfoot b{color:#4A4E5A;font-weight:600}
+.mstat-empty{padding:18px 4px 6px;font-size:12.5px;color:#9BA0AF;text-align:center}
+
+/* ---------- 회원 상세 ---------- */
+.passcard{margin-top:10px;border-radius:16px;padding:14px;background:linear-gradient(135deg,#F3F5FF 0%,#FAFAFF 70%,#FFF 100%);border:1px solid #E8EAF8}
+.pc-top{display:flex;align-items:center;gap:6px}
+.pc-top b{font-size:13.5px;font-weight:700;letter-spacing:-.2px}
+.pc-top span{font-size:11px;color:#8E92A0;margin-left:auto}
+.pc-num{display:flex;align-items:baseline;gap:4px;margin-top:8px}
+.pc-num b{font-size:26px;font-weight:700;color:#3A47CE;letter-spacing:-1px}
+.pc-num span{font-size:11.5px;color:#8E92A0}
+.pc-bar{height:6px;border-radius:3px;background:#E9ECFB;margin:10px 0 8px;overflow:hidden}
+.pc-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8D98F8,#5B6AF0)}
+.pc-foot{font-size:11px;color:#9BA0AF;letter-spacing:-.1px}
+.notebox{margin-top:10px;border-radius:14px;padding:12px 14px;background:#FBF6EC;border:1px solid #F3E7D2}
+.notebox .nl{font-size:10.5px;color:#B08338;font-weight:700;letter-spacing:.1px}
+.notebox p{font-size:12.5px;color:#6B5B45;margin-top:5px;line-height:1.5;letter-spacing:-.2px}
+.notebox .gl{font-size:11.5px;color:#9A8560;margin-top:6px}
+.mini-stats{display:flex;gap:8px;margin:10px 0 2px}
+.mini-stats div{flex:1;background:#F7F8FD;border-radius:12px;padding:10px 4px;text-align:center}
+.mini-stats b{display:block;font-size:16px;font-weight:700}
+.mini-stats span{display:block;font-size:10.5px;color:#8E92A0;margin-top:2px}
+button.mem{width:100%;background:none}
+.mem .mnote{display:block;font-size:10.5px;color:#B08338;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem .st{flex:0 0 auto}
+.tag.warn{background:#FBF0DF;color:#B07A26}
+
+/* ---------- 레슨 일지 ---------- */
+.jbox{background:#F7F8FD;border-radius:14px;padding:12px 14px;margin-top:8px}
+.jbox .jb-t{font-size:12.5px;color:#17181D;font-weight:600}
+.jbox .jm{font-size:12.5px;color:#5E6270;margin-top:5px;line-height:1.5;letter-spacing:-.2px}
+.jbox .jg{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.jbox .jg span{background:#fff;border:1px solid #E7E9F4;color:#4C58D8;font-size:10.5px;padding:3px 8px;border-radius:9px}
+.jbox .jt{font-size:10.5px;color:#B0B4C0;margin-top:8px}
+.jgear{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}
+.jchip{height:32px;padding:0 12px;border-radius:16px;border:1px solid #E5E7F0;background:#fff;color:#6C7080;font-size:12.5px;display:inline-flex;align-items:center;gap:4px;letter-spacing:-.2px}
+.jchip.on{background:#EEF0FD;border-color:#C9CEF7;color:#3F4BC8;font-weight:600}
+.sec-title .st2{font-weight:500;color:#B4B8C4;margin-left:6px}
+.alert-grp{font-size:11px;color:#9BA0AF;font-weight:700;letter-spacing:.2px;padding:14px 8px 6px}
+.mitem.static:active{background:transparent}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 84px);
@@ -366,7 +433,7 @@ main{flex:1;position:relative;overflow:hidden}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.1 2.8-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16 6.2a3 3 0 0 1 0 5.6"/><path d="M17.2 14.9c2 .5 3.3 2.1 3.7 4.6"/></svg>
           </button>
         </div>
-        <div class="hero-sum" id="heroSum"><div class="hrow"><span class="hdate" id="heroDate">2026.11.30 (월)</span><span class="hpill"><i></i>수업 정상 운영</span></div><b id="heroBig">오늘 수업 0건</b><span class="hsub" id="heroSubSmall">예약 0석</span></div>
+        <div class="hero-sum" id="heroSum"><div class="hrow"><span class="hdate" id="heroDate">2026.11.30 (월)</span><span class="hpill"><i></i>수업 정상 운영</span><span class="hpill alt" id="heroMonth">이번 달 출석률 —</span></div><b id="heroBig">오늘 수업 0건</b><span class="hsub" id="heroSubSmall">예약 0석</span></div>
       </div>
 
       <div class="sheet-panel">
@@ -436,6 +503,33 @@ main{flex:1;position:relative;overflow:hidden}
         <span class="profile-main"><b id="moreName">이하늘</b><span id="moreMeta">구월필라테스 · 원장</span></span>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </div>
+      <div class="sect">이번 달</div>
+      <div id="moreStats"></div>
+
+      <div class="sect">센터 정보</div>
+      <div class="mlist">
+        <div class="mitem static">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-6h5v6"/></svg></span>
+          <span>센터</span><span class="val" id="ciName">H피트니스 양천향교점</span>
+        </div>
+        <div class="mitem static">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19.5c.7-3.3 3.2-5.1 6.5-5.1s5.8 1.8 6.5 5.1"/></svg></span>
+          <span>원장</span><span class="val" id="ciOwner">이하늘</span>
+        </div>
+        <div class="mitem static">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.3-6.5-9.3A6.5 6.5 0 0 1 18.5 11.7C18.5 16.7 12 21 12 21Z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+          <span>담당 강사</span><span class="val" id="ciInst">안채린</span>
+        </div>
+        <div class="mitem static">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <span>운영 시간</span><span class="val">평일 09:00–18:00</span>
+        </div>
+        <div class="mitem static">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10.2h17"/><path d="M8.5 14.5h4"/></svg></span>
+          <span>휴무</span><span class="val">토 · 일요일</span>
+        </div>
+      </div>
+
       <div class="sect">스튜디오</div>
       <div class="mlist">
         <button class="mitem" onclick="App.openStudio()">
@@ -523,6 +617,26 @@ var App = (function () {
   var STATUSES = ['확정', '출석', '대기', '취소'];
   var SL = { '확정': '예약 확정', '출석': '출석 완료', '대기': '대기', '취소': '취소' };
   var SC = { '확정': 'confirm', '출석': 'done', '대기': 'wait', '취소': 'cancel' };
+  var GEARS = ['리포머', '캐딜락', '체어', '바렐', '매트', '소도구'];
+  var LEVELS = ['입문', '초급', '중급'];
+  var NOTES = [
+    { tag: '어개 교정', note: '라운드 숄더 교정 위주 · 흉추 가동성 먼저', goal: '상체 라인 정리' },
+    { tag: '무릎 주의', note: '무릎 신전 주의 · 체어는 낮게 조절', goal: '하체 정렬' },
+    { tag: '코어 강화', note: '코어 강화 집중 · 호흡과 함께 천천히', goal: '코어 안정화' },
+    { tag: '허리 주의', note: '허리 굴곡 동작 주의 · 리포머 강도 낮게', goal: '허리 통증 완화' },
+    { tag: '골반 교정', note: '골반 전방 경사 교정 · 브리징 위주', goal: '골반 중립' },
+    { tag: '발목 가동성', note: '발목 가동성 부족 · 스트레칭 병행', goal: '하체 균형' },
+    { tag: '어개 재활', note: '오른쪽 어개 수술 이력 · 오버해드 동작 주의', goal: '어개 가동 범위 회복' },
+    { tag: '산후 회복', note: '출산 후 복직근 이완 · 호흡 훈련 병행', goal: '복부 회복' },
+    { tag: '거북목', note: '거북목 교정 · 흉추 신전 위주', goal: '자세 교정' },
+    { tag: '측만 주의', note: '경미한 측만 · 좌우 비대칭 확인', goal: '좌우 밸런스' },
+    { tag: '손목 주의', note: '손목 부담 주의 · 그립 보조 사용', goal: '상체 근력' },
+    { tag: '고관절', note: '고관절 가동성 제한 · 캐딜락 위주', goal: '고관절 가동성' },
+    { tag: '체중 감량', note: '유산소 병행 · 하체 근력 위주', goal: '체지방 감량' },
+    { tag: '러닝 보강', note: '러닝 부상 예방 · 둔근 활성화', goal: '러닝 퍼포먼스' },
+    { tag: '디스크', note: '디스크 이력 · 점프 동작 제외', goal: '허리 안정화' },
+    { tag: '복부 강화', note: '복부 근력 위주 · 허리 부담 적은 동작', goal: '복부 라인' }
+  ];
 
   var D = null;   // 저장되는 데이터
   var U = null;   // 화면 상태
@@ -539,6 +653,44 @@ var App = (function () {
   function todayYmd() { var n = new Date(); return ymd(new Date(n.getFullYear(), n.getMonth(), n.getDate())); }
   function addDays(s, n) { var d = fromYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
   function ymOf(s) { return String(s).slice(0, 7); }
+  function nowHm() { var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+  function isPastDay(ds) { return String(ds) < todayYmd(); }
+  /* 지난 수업은 기본적으로 '출석 완료'로 보이고, 일부는 '취소'로 집계된다.
+     사용자가 직접 손대면 stFixed=true 가 되어 그 선택이 유지된다. */
+  function eff(r) {
+    if (r.stFixed) return r.status;
+    if (String(r.date) < todayYmd()) {
+      if (r.status === '취소') return '취소';
+      return hash01('past:' + r.date + ':' + r.start) < 0.1 ? '취소' : '출석';
+    }
+    return r.status;
+  }
+  function addMonthsYm(ym, n) {
+    var p = String(ym).split('.');
+    var d = new Date(+p[0] || 2026, (+p[1] || 1) - 1 + n, 1);
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1);
+  }
+  function fillMember(name, m) {
+    if (!m.note) {
+      var p = NOTES[Math.floor(hash01('note:' + name) * NOTES.length) % NOTES.length];
+      m.note = p.note; m.tag = p.tag; m.goal = p.goal;
+    }
+    if (!m.level) m.level = LEVELS[Math.floor(hash01('lv:' + name) * LEVELS.length) % LEVELS.length];
+    if (!m.since) {
+      var y = 2024 + Math.floor(hash01('sy:' + name) * 3);
+      var mo = 1 + Math.floor(hash01('sm:' + name) * 12);
+      m.since = y + '.' + pad2(mo);
+    }
+    if (!m.passStart) m.passStart = addMonthsYm(m.since, 6);
+    if (!m.passEnd) m.passEnd = addMonthsYm(m.passStart, 6);
+    if (!m.phone) m.phone = '010-****-****';
+    return m;
+  }
+  function passTotal(m) {
+    var v = parseInt(String((m && m.pass) || '').replace(/[^0-9]/g, ''), 10);
+    return v > 0 ? v : 10;
+  }
+  function memberTag(name) { return hash01('tag:' + name) < 0.6; }
   function dShort(s) { var d = fromYmd(s); return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
   function dLong(s) { var d = fromYmd(s); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' (' + WD[d.getDay()] + ')'; }
   function dKr(s) { var d = fromYmd(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD[d.getDay()] + '요일'; }
@@ -593,7 +745,7 @@ var App = (function () {
   }
   function normalize(o) {
     o.version = 3;
-    o.studio = o.studio || '구월필라테스';
+    o.studio = o.studio || 'H피트니스 양천향교점';
     o.owner = o.owner || { name: '이하늘', role: '원장' };
     o.notice = o.notice || '평일 오전 9–12시 · 오후 3–6시 1:1 개인 레슨 운영. 예약 변경은 수업 2시간 전까지 가능합니다.';
     o.instructors = o.instructors && o.instructors.length ? o.instructors : ['안채린'];
@@ -605,6 +757,13 @@ var App = (function () {
       if (!r.members) r.members = [];
       if (typeof r.cap !== 'number') r.cap = K_CAP[r.kind] || r.members.length || 1;
       if (r.end == null) r.end = addMin(r.start, 50);
+    }
+    for (var nm in o.members) {
+      if (Object.prototype.hasOwnProperty.call(o.members, nm)) fillMember(nm, o.members[nm]);
+    }
+    for (var j = 0; j < o.alerts.length; j++) {
+      var a = o.alerts[j];
+      if (!a.grp) a.grp = /방금|분 전|시간 전/.test(a.time || '') ? '오늘' : (/어제/.test(a.time || '') ? '어제' : '이전');
     }
     return o;
   }
@@ -725,16 +884,19 @@ var App = (function () {
 
     return normalize({
       version: 3,
-      studio: '구월필라테스',
+      studio: 'H피트니스 양천향교점',
       owner: { name: '이하늘', role: '원장' },
       notice: '평일 오전 9–12시 · 오후 3–6시 1:1 개인 레슨 운영. 예약 변경은 수업 2시간 전까지 가능합니다.',
       instructors: instructors,
       members: members,
       reservations: res,
       alerts: [
-        { id: 'a1', type: 'new', title: '새 예약 신청', body: fn + '님이 ' + (first ? dShort(first.date) + ' ' + first.start : '') + ' 1:1 개인 레슨을 신청했습니다.', time: '12분 전', unread: true },
-        { id: 'a2', type: 'notice', title: '개인 레슨 일정 등록', body: '2026년 12월 1일 ~ 2027년 4월 30일 평일 개인 레슨 일정이 등록되었습니다.', time: '1시간 전', unread: true },
-        { id: 'a3', type: 'done', title: '회원 이용권 등록', body: '개인 회원 ' + POOL.length + '명의 이용권이 등록되었습니다.', time: '어제', unread: true }
+        { id: 'a1', type: 'new', title: '새 예약 신청', body: fn + '님이 ' + (first ? dShort(first.date) + ' ' + first.start : '') + ' 1:1 개인 레슨을 신청했습니다.', time: '12분 전', unread: true, grp: '오늘' },
+        { id: 'a2', type: 'pass', title: '수강권 잔여 알림', body: '24회권을 사용하는 회원 3명의 잔여 횟수가 5회 이하입니다. 재등록 안내를 보내 보세요.', time: '40분 전', unread: true, grp: '오늘' },
+        { id: 'a3', type: 'notice', title: '개인 레슨 일정 등록', body: '2026년 12월 1일 ~ 2027년 4월 30일 평일 개인 레슨 일정이 등록되었습니다.', time: '1시간 전', unread: true, grp: '오늘' },
+        { id: 'a4', type: 'done', title: '출석 처리 완료', body: '12월 2일 수업 5건이 출석 처리되었습니다. 미처리 수업이 남아 있으면 일정에서 확인해 주세요.', time: '어제', unread: false, grp: '어제' },
+        { id: 'a5', type: 'pass', title: '회원 이용권 등록', body: '개인 회원 ' + POOL.length + '명의 이용권이 등록되었습니다.', time: '어제', unread: false, grp: '어제' },
+        { id: 'a6', type: 'notice', title: '12월 정산 안내', body: '11월 수업 정산서가 준비되었습니다. 이번 달 레슨 통계는 더보기에서 확인할 수 있습니다.', time: '11월 30일', unread: false, grp: '이전' }
       ]
     });
   }
@@ -754,7 +916,7 @@ var App = (function () {
   function hasRes(d) {
     var a = IDX[d];
     if (!a) return false;
-    for (var i = 0; i < a.length; i++) if (a[i].status !== '취소') return true;
+    for (var i = 0; i < a.length; i++) if (eff(a[i]) !== '취소') return true;
     return false;
   }
   function activeFilters() {
@@ -765,7 +927,7 @@ var App = (function () {
   }
   function shown() {
     return onDate(U.sel).filter(function (r) {
-      return (U.fi === '전체' || r.instructor === U.fi) && (U.fs === '전체' || r.status === U.fs);
+      return (U.fi === '전체' || r.instructor === U.fi) && (U.fs === '전체' || eff(r) === U.fs);
     });
   }
   function memberNames() {
@@ -782,10 +944,43 @@ var App = (function () {
     D.reservations.forEach(function (r) {
       if ((r.members || []).indexOf(name) < 0) return;
       if (r.date < t) return;
-      if (r.status === '취소') return;
+      if (eff(r) === '취소') return;
       if (!best || (r.date + r.start) < (best.date + best.start)) best = r;
     });
     return best;
+  }
+
+  /* 이번 달 출석 현황 */
+  function monthStats(ym) {
+    var t = todayYmd(), hm = nowHm();
+    var o = { total: 0, past: 0, done: 0, cancel: 0, upcoming: 0, seats: 0 };
+    D.reservations.forEach(function (r) {
+      if (ymOf(r.date) !== ym) return;
+      var st = eff(r);
+      var over = r.date < t || (r.date === t && String(r.end) <= hm);
+      if (st === '취소') { o.cancel++; if (over) o.past++; return; }
+      o.total++;
+      o.seats += (r.members || []).length;
+      if (over) o.past++; else o.upcoming++;
+      if (st === '출석') o.done++;
+    });
+    o.rate = (o.done + o.cancel) ? Math.round(o.done / (o.done + o.cancel) * 100) : null;
+    return o;
+  }
+  function memberStats(name) {
+    var t = todayYmd(), hm = nowHm();
+    var o = { done: 0, cancel: 0, past: 0, upcoming: 0, recent: [] };
+    D.reservations.forEach(function (r) {
+      if ((r.members || []).indexOf(name) < 0) return;
+      var st = eff(r);
+      var over = r.date < t || (r.date === t && String(r.end) <= hm);
+      if (st === '취소') { o.cancel++; if (over) o.past++; }
+      else { if (over) o.past++; else o.upcoming++; if (st === '출석') o.done++; }
+      if (over) o.recent.push({ r: r, st: st });
+    });
+    o.recent.sort(function (a, b) { return (b.r.date + b.r.start).localeCompare(a.r.date + a.r.start); });
+    o.rate = (o.done + o.cancel) ? Math.round(o.done / (o.done + o.cancel) * 100) : null;
+    return o;
   }
   function weekStart(s) {
     var d = fromYmd(s);
@@ -820,12 +1015,16 @@ var App = (function () {
   function renderHero() {
     setText('heroName', D.studio);
     var t = todayYmd();
-    var list = onDate(t).filter(function (r) { return r.status !== '취소'; });
+    var all = onDate(t);
+    var list = all.filter(function (r) { return eff(r) !== '취소'; });
     var seats = 0;
     list.forEach(function (r) { seats += (r.members || []).length; });
+    var done = all.filter(function (r) { return eff(r) === '출석'; }).length;
+    var ms = monthStats(ymOf(t));
     setText('heroDate', dLong(t));
     setText('heroBig', '오늘 수업 ' + list.length + '건');
-    setText('heroSubSmall', '예약 ' + seats + '석 · 출석 ' + onDate(t).filter(function (r) { return r.status === '출석'; }).length + '건');
+    setText('heroSubSmall', '예약 ' + seats + '석 · 출석 ' + done + '건 · 남은 ' + Math.max(0, list.length - done) + '건');
+    setText('heroMonth', '이번 달 출석률 ' + (ms.rate === null ? '—' : ms.rate + '%'));
   }
 
   function renderCal() {
@@ -848,6 +1047,7 @@ var App = (function () {
         var out = d.getMonth() !== m;
         var cls = 'cell ' + wdCls(d.getDay())
           + (out ? ' out' : '')
+          + (ds < t ? ' past' : '')
           + (ds === U.sel ? ' sel' : '')
           + (ds === t ? ' today' : '');
         html += '<button class="' + cls + '"' + act('selectDate', ds) + ' aria-label="' + ds + '">'
@@ -868,6 +1068,7 @@ var App = (function () {
         var dj = addDays(sun, j);
         var d2 = fromYmd(dj);
         var cls2 = 'cell wcell ' + wdCls(d2.getDay())
+          + (dj < t ? ' past' : '')
           + (dj === U.sel ? ' sel' : '')
           + (dj === t ? ' today' : '');
         html += '<button class="' + cls2 + '"' + act('selectDate', dj) + ' aria-label="' + dj + '">'
@@ -896,7 +1097,8 @@ var App = (function () {
     var m = D.members[first] || {};
     var sub = [r.instructor + ' 강사'];
     if (m.pass) sub.push(m.pass + ' 잔여 ' + m.remain + '회');
-    var off = r.status === '취소';
+    var st = eff(r);
+    var off = st === '취소';
     return '<button class="row' + (off ? ' off' : '') + '"' + act('openDetail', r.id) + '>'
       + '<span class="kind">' + esc(r.kind) + '</span>'
       + '<span class="row-main">'
@@ -905,7 +1107,7 @@ var App = (function () {
       + '<span class="sub">' + esc(sub.join(' · ')) + '</span>'
       + '</span>'
       + '<span class="side"><span class="cap">예약 ' + (r.members ? r.members.length : 0) + '/' + r.cap + '</span>'
-      + '<span class="st ' + SC[r.status] + '">' + SL[r.status] + '</span></span>'
+      + '<span class="st ' + SC[st] + '">' + SL[st] + '</span></span>'
       + '</button>';
   }
 
@@ -916,7 +1118,12 @@ var App = (function () {
     if (!bar || !rows) return;
 
     var f = activeFilters();
-    var h = '<span><b>' + dKr(U.sel) + '</b></span><span class="cnt">' + list.length + '건</span>';
+    var h = '<span><b>' + dKr(U.sel) + '</b></span><span class="cnt">' + list.length + '건';
+    if (U.sel <= todayYmd()) {
+      var dn = list.filter(function (r) { return eff(r) === '출석'; }).length;
+      h += ' · 출석 ' + dn;
+    }
+    h += '</span>';
     if (f.length) h += '<button class="fchip"' + act('clearFilter') + '>' + esc(f.join(' · ')) + ' ✕</button>';
     bar.innerHTML = h;
 
@@ -944,6 +1151,7 @@ var App = (function () {
     var s = $('sheet'), sc = $('scrim');
     if (s) s.classList.remove('on');
     if (sc) sc.classList.remove('on');
+    U.jdraft = null;
   }
   function toast(msg) {
     var t = $('toast');
@@ -954,51 +1162,106 @@ var App = (function () {
     toast._tm = setTimeout(function () { t.classList.remove('on'); }, 1900);
   }
   function pushAlert(title, body, type) {
-    D.alerts.unshift({ id: uid(), type: type || 'notice', title: title, body: body, time: '방금', unread: true });
+    D.alerts.unshift({ id: uid(), type: type || 'notice', title: title, body: body, time: '방금', unread: true, grp: '오늘' });
     if (D.alerts.length > 30) D.alerts.length = 30;
   }
 
   function openDetail(rid) {
     var r = find(rid);
     if (!r) return;
+    var st = eff(r);
+    if (!U.jdraft || U.jdraft.id !== rid) {
+      U.jdraft = {
+        id: rid,
+        gear: (r.journal && r.journal.gear ? r.journal.gear.slice() : []),
+        memo: (r.journal && r.journal.memo) || ''
+      };
+    }
+    var jd = U.jdraft;
     var mem = (r.members || []).map(function (n) {
       var m = D.members[n] || {};
       var line = m.pass ? m.pass + ' · 잔여 ' + m.remain + '회' : '이용권 미등록';
-      return '<div class="mem"><span class="av">' + esc(n.slice(0, 1)) + '</span>'
-        + '<span class="mem-main"><b>' + esc(n) + '</b><span>' + esc(line) + '</span></span>'
-        + '<span class="mem-n">' + esc(m.phone || '') + '</span></div>';
+      var note = m.note ? '<span class="mnote">' + esc(m.note) + '</span>' : '';
+      return '<button class="mem"' + act('openMember', n) + '><span class="av">' + esc(n.slice(0, 1)) + '</span>'
+        + '<span class="mem-main"><b>' + esc(n) + '</b><span>' + esc(line) + '</span>' + note + '</span>'
+        + '<span class="mem-n">' + esc(m.tag || '') + '</span></button>';
+    }).join('');
+
+    var j = r.journal;
+    var saved = (j && ((j.gear && j.gear.length) || j.memo))
+      ? '<div class="jbox"><div class="jb-t">레슨 일지' + (j.at ? ' · ' + esc(dShort(j.at)) : '') + '</div>'
+      + (j.memo ? '<div class="jm">' + esc(j.memo) + '</div>' : '')
+      + (j.gear && j.gear.length ? '<div class="jg">' + j.gear.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</div>' : '')
+      + '<div class="jt">' + esc(r.instructor) + ' 강사 기록</div></div>'
+      : '';
+
+    var gearHTML = GEARS.map(function (g) {
+      var on = jd.gear.indexOf(g) >= 0;
+      return '<button class="jchip' + (on ? ' on' : '') + '"' + act('toggleGear', rid, g) + '>' + (on ? '✓ ' : '') + esc(g) + '</button>';
     }).join('');
 
     var html = '<div class="sh-head">'
       + '<span class="sh-kind">' + esc(r.kind) + '</span>'
       + '<div class="sh-title"><h2>' + esc(r.cls) + '</h2>'
       + '<p>' + dLong(r.date) + ' ' + esc(r.start + '~' + r.end) + ' · ' + esc(r.instructor) + ' 강사</p>'
-      + '<div style="margin-top:8px"><span class="badge b-' + SC[r.status] + '">' + SL[r.status] + '</span></div></span>'
+      + '<div style="margin-top:8px"><span class="badge b-' + SC[st] + '">' + SL[st] + '</span></div></span>'
       + '</div>'
       + '<div class="kv"><span class="k">예약 인원</span><span class="v">' + (r.members || []).length + ' / ' + r.cap + '명</span></div>'
       + '<div class="kv"><span class="k">수업 시간</span><span class="v">' + esc(r.start + '~' + r.end) + ' · 50분</span></div>'
       + '<div class="kv"><span class="k">담당 강사</span><span class="v">' + esc(r.instructor) + '</span></div>'
       + '<div class="kv" style="border-bottom:0"><span class="k">예약 번호</span><span class="v">' + esc('GW-' + dShort(r.date).replace('.', '') + '-' + String(r.start).replace(':', '')) + '</span></div>'
       + '<div class="sec-title">예약 회원</div>' + mem
+      + saved
+      + '<div class="sec-title">레슨 일지<span class="st2">기구 선택 · 한 줄 메모</span></div>'
+      + '<div class="jgear">' + gearHTML + '</div>'
+      + '<div class="field" style="margin-bottom:8px"><input id="j-memo" type="text" maxlength="60" value="' + esc(jd.memo) + '" placeholder="예: 브리징 3세트 · 무릎 패드 사용"></div>'
+      + '<button class="btn wide" style="height:42px"' + act('saveJournal', rid) + '>레슨 일지 저장</button>'
       + '<div class="acts">'
-      + '<button class="btn sage"' + (r.status === '출석' ? ' disabled' : '') + act('setStatus', r.id, '출석') + '>출석 확인</button>'
-      + '<button class="btn primary"' + (r.status === '확정' ? ' disabled' : '') + act('setStatus', r.id, '확정') + '>예약 확정</button>'
-      + '<button class="btn warn"' + (r.status === '취소' ? ' disabled' : '') + act('setStatus', r.id, '취소') + '>예약 취소</button>'
+      + '<button class="btn sage"' + (st === '출석' ? ' disabled' : '') + act('setStatus', r.id, '출석') + '>출석 확인</button>'
+      + '<button class="btn primary"' + (st === '확정' ? ' disabled' : '') + act('setStatus', r.id, '확정') + '>예약 확정</button>'
+      + '<button class="btn warn"' + (st === '취소' ? ' disabled' : '') + act('setStatus', r.id, '취소') + '>예약 취소</button>'
       + '</div>'
       + '<div class="links"><button' + act('openEdit', r.id) + '>수정</button><span>·</span>'
       + '<button class="del"' + act('askDelete', r.id) + '>삭제</button></div>';
     openSheet(html);
   }
 
+  function toggleGear(rid, name) {
+    var r = find(rid);
+    if (!r) return;
+    var memo = val('j-memo');
+    if (!U.jdraft || U.jdraft.id !== rid) {
+      U.jdraft = { id: rid, gear: (r.journal && r.journal.gear ? r.journal.gear.slice() : []), memo: (r.journal && r.journal.memo) || '' };
+    }
+    U.jdraft.memo = memo;
+    var i = U.jdraft.gear.indexOf(name);
+    if (i >= 0) U.jdraft.gear.splice(i, 1); else U.jdraft.gear.push(name);
+    openDetail(rid);
+  }
+  function saveJournal(rid) {
+    var r = find(rid);
+    if (!r) return;
+    var memo = val('j-memo');
+    var gear = (U.jdraft && U.jdraft.id === rid) ? U.jdraft.gear.slice() : [];
+    r.journal = { gear: gear, memo: memo, at: todayYmd() };
+    U.jdraft = null;
+    save();
+    renderAll();
+    openDetail(rid);
+    toast('레슨 일지를 저장했습니다');
+  }
+
   function setStatus(rid, st) {
     var r = find(rid);
-    if (!r || r.status === st) return;
+    if (!r || eff(r) === st) return;
     r.status = st;
+    r.stFixed = true;
     var title = st === '출석' ? '출석 처리' : (st === '취소' ? '예약 취소' : '예약 확정');
     var type = st === '출석' ? 'done' : (st === '취소' ? 'cancel' : 'new');
     pushAlert(title, (r.members[0] || '회원') + '님 ' + dShort(r.date) + ' ' + r.start + ' ' + r.cls + ' — ' + SL[st] + ' 처리했습니다.', type);
     save();
     renderAll();
+    U.jdraft = null;
     openDetail(rid);
     toast(SL[st] + ' 처리했습니다');
   }
@@ -1014,7 +1277,7 @@ var App = (function () {
     var instr = r ? r.instructor : (D.instructors[0] || '안채린');
     var mems = r ? (r.members || []).join(', ') : '';
     var cap = r ? r.cap : K_CAP[kind];
-    var st = r ? r.status : '확정';
+    var st = r ? eff(r) : '확정';
     var m0 = r && r.members[0] ? (D.members[r.members[0]] || {}) : {};
     var optKind = KINDS.map(function (k) { return '<option' + (k === kind ? ' selected' : '') + '>' + k + '</option>'; }).join('');
     var optInstr = D.instructors.map(function (i) { return '<option' + (i === instr ? ' selected' : '') + '>' + esc(i) + '</option>'; }).join('');
@@ -1080,12 +1343,12 @@ var App = (function () {
       var r = find(rid);
       if (r) {
         r.date = date; r.start = start; r.end = end; r.kind = kind; r.cls = cls;
-        r.instructor = instr; r.members = names; r.cap = cap; r.status = st;
+        r.instructor = instr; r.members = names; r.cap = cap; r.status = st; r.stFixed = true;
       }
     } else {
       D.reservations.push({
         id: uid(), date: date, start: start, end: end, kind: kind, cls: cls,
-        instructor: instr, members: names, cap: cap, status: st
+        instructor: instr, members: names, cap: cap, status: st, stFixed: true
       });
       pushAlert('새 예약', names[0] + '님 ' + dShort(date) + ' ' + start + ' ' + cls + ' 예약을 추가했습니다.', 'new');
     }
@@ -1209,9 +1472,10 @@ var App = (function () {
       names.filter(function (n) { return !q || n.toLowerCase().indexOf(q) >= 0; }).forEach(function (n) {
         var m = D.members[n] || {};
         var nx = nextResOf(n);
+        var tg = (m.tag && memberTag(n)) ? '<span class="tag warn">' + esc(m.tag) + '</span>' : '';
         out.push('<button class="mrow"' + act('openMember', n) + '>'
           + '<span class="av">' + esc(n.slice(0, 1)) + '</span>'
-          + '<span class="mrow-main"><b>' + esc(n) + '</b><span>' + esc((m.pass || '이용권 미등록') + (m.remain != null ? ' · 잔여 ' + m.remain + '회' : '')) + '</span></span>'
+          + '<span class="mrow-main"><b>' + esc(n) + tg + '</b><span>' + esc((m.pass || '이용권 미등록') + (m.remain != null ? ' · 잔여 ' + m.remain + '회' : '')) + '</span></span>'
           + '<span class="mrow-side">' + (nx ? '다음 수업<br>' + dShort(nx.date) + ' ' + nx.start : '예약 없음') + '</span></button>');
       });
     }
@@ -1220,30 +1484,53 @@ var App = (function () {
   function weekCount(name) {
     var ws = weekStart(todayYmd()), we = addDays(ws, 6);
     return D.reservations.filter(function (r) {
-      return r.instructor === name && r.date >= ws && r.date <= we && r.status !== '취소';
+      return r.instructor === name && r.date >= ws && r.date <= we && eff(r) !== '취소';
     }).length;
   }
   function setSeg(s) { U.seg = s; renderMembers(); }
   function setQuery(v) { U.q = v; renderMembers(); }
 
   function openMember(name) {
-    var m = D.members[name] || {};
-    var list = D.reservations.filter(function (r) { return (r.members || []).indexOf(name) >= 0 && r.status !== '취소'; })
-      .sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
-    var rows = list.slice(0, 6).map(function (r) {
-      return '<div class="mem"><span class="av">' + esc(r.kind.slice(0, 1)) + '</span>'
+    var m = D.members[name] || (D.members[name] = {});
+    fillMember(name, m);
+    var st = memberStats(name);
+    var total = passTotal(m);
+    var remain = (m.remain == null ? 0 : m.remain);
+    var used = Math.max(0, total - remain);
+    var pct = total ? Math.round(used / total * 100) : 0;
+
+    var up = D.reservations.filter(function (r) {
+      return (r.members || []).indexOf(name) >= 0 && r.date >= todayYmd() && eff(r) !== '취소';
+    }).sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); }).slice(0, 3);
+    var rows = up.map(function (r) {
+      return '<button class="mem"' + act('openDetail', r.id) + '><span class="av">' + esc(r.kind.slice(0, 1)) + '</span>'
         + '<span class="mem-main"><b>' + esc(dShort(r.date) + ' ' + r.start + '~' + r.end) + '</b><span>' + esc(r.cls + ' · ' + r.instructor) + '</span></span>'
-        + '<span class="mem-n">' + esc(r.kind) + '</span></div>';
-    }).join('') || '<div class="mem"><span class="mem-main"><b>예정된 예약이 없습니다</b></span></div>';
+        + '<span class="mem-n">' + esc(r.kind) + '</span></button>';
+    }).join('') || '<div class="mem"><span class="mem-main"><b>예정된 예약이 없습니다</b><span>예약 추가로 새 수업을 등록할 수 있어요</span></span></div>';
+
+    var hist = st.recent.slice(0, 5).map(function (it) {
+      return '<div class="mem"><span class="av">' + esc(it.r.kind.slice(0, 1)) + '</span>'
+        + '<span class="mem-main"><b>' + esc(dShort(it.r.date) + ' ' + it.r.start) + '</b><span>' + esc(it.r.cls) + '</span></span>'
+        + '<span class="st ' + SC[it.st] + '">' + SL[it.st] + '</span></div>';
+    }).join('') || '<div class="mem"><span class="mem-main"><b>출석 이력이 없습니다</b></span></div>';
 
     openSheet('<div class="sh-head"><span class="av" style="width:46px;height:46px;font-size:16px;border-radius:50%">' + esc(name.slice(0, 1)) + '</span>'
-      + '<div class="sh-title"><h2>' + esc(name) + '</h2><p>' + esc((m.pass || '이용권 미등록') + (m.remain != null ? ' · 잔여 ' + m.remain + '회' : '')) + '</p></div></div>'
-      + '<div class="kv"><span class="k">연락처</span><span class="v">' + esc(m.phone || '미등록') + '</span></div>'
-      + '<div class="kv"><span class="k">예약 수</span><span class="v">' + list.length + '건</span></div>'
+      + '<div class="sh-title"><h2>' + esc(name) + '</h2><p>' + esc(m.level + ' · ' + m.since + ' 등록') + '</p></div></div>'
+      + '<div class="passcard"><div class="pc-top"><b>수강권</b><span>' + esc(m.pass || '미등록') + '</span></div>'
+      + '<div class="pc-num"><b>' + remain + '</b><span>/ ' + total + '회 · 잔여</span></div>'
+      + '<div class="pc-bar"><i style="width:' + Math.min(100, pct) + '%"></i></div>'
+      + '<div class="pc-foot">등록 ' + esc(m.passStart) + ' · 만료 ' + esc(m.passEnd) + ' · 사용 ' + used + '회</div></div>'
+      + '<div class="notebox"><div class="nl">체형 · 주의사항</div><p>' + esc(m.note) + '</p>'
+      + '<div class="gl">목표 · ' + esc(m.goal) + '</div></div>'
+      + '<div class="mini-stats"><div><b>' + st.done + '</b><span>출석 완료</span></div>'
+      + '<div><b>' + st.cancel + '</b><span>결석·취소</span></div>'
+      + '<div><b>' + (st.rate === null ? '—' : st.rate + '%') + '</b><span>출석률</span></div></div>'
+      + '<div class="sec-title">최근 출석 이력<span class="st2">' + st.upcoming + '건 예정</span></div>' + hist
       + '<div class="sec-title">예정된 수업</div>' + rows
-      + '<div class="sec-title">이용권 수정</div>'
+      + '<div class="sec-title">회원 정보 수정</div>'
       + '<div class="row2"><div class="field"><label>이용권</label><input id="m-pass" type="text" value="' + esc(m.pass || '') + '" placeholder="24회권"></div>'
       + '<div class="field"><label>잔여 횟수</label><input id="m-remain" type="number" min="0" value="' + (m.remain == null ? '' : m.remain) + '"></div></div>'
+      + '<div class="field"><label>체형 · 주의사항</label><input id="m-note" type="text" value="' + esc(m.note || '') + '" placeholder="예: 무릎 신전 주의"></div>'
       + '<div class="form-foot"><button class="btn"' + act('openAddFor', name) + '>예약 추가</button>'
       + '<button class="btn primary"' + act('saveMember', name) + '>저장</button></div>');
   }
@@ -1252,10 +1539,13 @@ var App = (function () {
     var m = D.members[name] || (D.members[name] = {});
     if (val('m-pass')) m.pass = val('m-pass');
     if (val('m-remain') !== '') m.remain = Math.max(0, parseInt(val('m-remain'), 10) || 0);
+    if (val('m-note')) m.note = val('m-note');
+    fillMember(name, m);
     save();
     renderMembers();
     renderRows();
-    toast(name + '님 이용권을 저장했습니다');
+    openMember(name);
+    toast(name + '님 정보를 저장했습니다');
   }
   function openAddFor(name) {
     openSheet(formHTML(null));
@@ -1263,7 +1553,7 @@ var App = (function () {
     if (el) el.value = name;
   }
   function openInstructor(name) {
-    var list = D.reservations.filter(function (r) { return r.instructor === name && r.status !== '취소'; }).sort(byTime);
+    var list = D.reservations.filter(function (r) { return r.instructor === name && eff(r) !== '취소'; }).sort(byTime);
     var rows = list.slice(0, 8).map(function (r) {
       return '<div class="mem"><span class="av">' + esc(r.kind.slice(0, 1)) + '</span>'
         + '<span class="mem-main"><b>' + esc(dShort(r.date) + ' ' + r.start) + '</b><span>' + esc(r.cls) + '</span></span>'
@@ -1290,15 +1580,24 @@ var App = (function () {
       new: '<path d="M12 5v14M5 12h14"/>',
       done: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
       cancel: '<path d="M6 6l12 12M18 6L6 18"/>',
+      pass: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18"/>',
       notice: '<path d="M12 8v5"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/>'
     };
-    var html = D.alerts.map(function (a) {
-      return '<div class="alert' + (a.unread ? '' : ' read') + '">'
-        + '<span class="adot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ic[a.type] || ic.notice) + '</svg></span>'
-        + '<div class="alert-main"><b>' + esc(a.title) + '</b><p>' + esc(a.body) + '</p><span class="t">' + esc(a.time) + '</span></span>'
-        + '</div>';
-    }).join('') || '<div class="empty"><b>알림이 없습니다</b>새 예약과 출석 처리가 여기에 표시됩니다.</div>';
-    setHTML('alertList', html);
+    var groups = ['오늘', '어제', '이전'];
+    var html = groups.map(function (g) {
+      var items = D.alerts.filter(function (a) {
+        var ag = a.grp || (/방금|분 전|시간 전/.test(a.time || '') ? '오늘' : (/어제/.test(a.time || '') ? '어제' : '이전'));
+        return ag === g;
+      });
+      if (!items.length) return '';
+      return '<div class="alert-grp">' + g + '</div>' + items.map(function (a) {
+        return '<div class="alert' + (a.unread ? '' : ' read') + '">'
+          + '<span class="adot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ic[a.type] || ic.notice) + '</svg></span>'
+          + '<div class="alert-main"><b>' + esc(a.title) + '</b><p>' + esc(a.body) + '</p><span class="t">' + esc(a.time) + '</span></span>'
+          + '</div>';
+      }).join('');
+    }).join('');
+    setHTML('alertList', html || '<div class="empty"><b>알림이 없습니다</b>새 예약과 출석 처리가 여기에 표시됩니다.</div>');
     var dot = $('tabDot');
     if (dot) dot.classList.toggle('hide', unread === 0);
   }
@@ -1328,10 +1627,10 @@ var App = (function () {
   /* ---------------- 라운지 ---------------- */
   function renderLounge() {
     var ws = weekStart(todayYmd()), we = addDays(ws, 6);
-    var week = D.reservations.filter(function (r) { return r.date >= ws && r.date <= we && r.status !== '취소'; });
+    var week = D.reservations.filter(function (r) { return r.date >= ws && r.date <= we && eff(r) !== '취소'; });
     var seats = 0;
     week.forEach(function (r) { seats += (r.members || []).length; });
-    var rate = attendanceRate();
+    var rate = monthStats(ymOf(todayYmd())).rate;
     var rateText = rate === null ? '—' : rate + '%';
     var max = 1;
     D.instructors.forEach(function (n) { var c = weekCount(n); if (c > max) max = c; });
@@ -1348,12 +1647,34 @@ var App = (function () {
       + '<p>' + esc(D.notice) + '</p></div>'
       + '<div class="stats"><div><b>' + week.length + '</b><span>이번 주 수업</span></div>'
       + '<div><b>' + seats + '</b><span>예약 인원</span></div>'
-      + '<div><b>' + rateText + '</b><span>출석률</span></div></div>'
+      + '<div><b>' + rateText + '</b><span>이 달 출석률</span></div></div>'
       + '<div class="card"><h3>강사별 이번 주 수업</h3>' + bars + '</div>'
       + '<div class="card"><h3>운영 시간</h3><p>평일 09:00 – 18:00 (개인 레슨)<br>오전 09:00 – 12:00 · 오후 15:00 – 18:00<br>토 · 일요일 휴무</p></div>'
       + '<div class="card"><h3>예약 규칙</h3><p>수업 2시간 전까지 변경·취소 가능<br>노쇼 3회 시 예약이 제한됩니다</p></div>';
     setHTML('loungeBody', h);
     setText('loungeSub', D.studio + ' · 이번 주 ' + week.length + '건 수업');
+  }
+
+  function statCardHTML(ym) {
+    var s = monthStats(ym);
+    var y = ym.slice(0, 4), mo = ym.slice(5, 7);
+    var last = new Date(+y, +mo, 0).getDate();
+    var rate = s.rate === null ? '—' : s.rate + '%';
+    var pct = s.rate === null ? 0 : Math.max(0, Math.min(100, s.rate));
+    if (!s.total && !s.cancel) {
+      return '<div class="mstat"><div class="mstat-h"><div class="tt"><b>' + (+mo) + '월 출석 현황</b>'
+        + '<span>' + y + '.' + mo + '.01 – ' + mo + '.' + pad2(last) + '</span></div></div>'
+        + '<div class="mstat-empty">이 달에 등록된 수업이 없습니다</div></div>';
+    }
+    return '<div class="mstat"><div class="mstat-h"><div class="tt"><b>' + (+mo) + '월 출석 현황</b>'
+      + '<span>' + y + '.' + mo + '.01 – ' + mo + '.' + pad2(last) + ' · 오늘 기준</span></div>'
+      + '<div class="rate"><b>' + rate + '</b><span>출석률</span></div></div>'
+      + '<div class="mtrack"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="mgrid"><div><b>' + s.total + '</b><span>전체 수업</span></div>'
+      + '<div class="c-done"><b>' + s.done + '</b><span>출석 완료</span></div>'
+      + '<div class="c-cancel"><b>' + s.cancel + '</b><span>결석·취소</span></div></div>'
+      + '<div class="mfoot"><span>남은 예정 <b>' + s.upcoming + '건</b></span>'
+      + '<span>예약 인원 <b>' + s.seats + '명</b></span></div></div>';
   }
 
   /* ---------------- 더보기 ---------------- */
@@ -1364,6 +1685,10 @@ var App = (function () {
     setText('moreMeta', D.studio + ' · ' + own.role);
     var av = $('moreAv'); if (av) av.textContent = own.name.slice(0, 1);
     setText('moreName', own.name);
+    setHTML('moreStats', statCardHTML(ymOf(todayYmd())));
+    setText('ciName', D.studio);
+    setText('ciOwner', own.name);
+    setText('ciInst', D.instructors.join(' · '));
   }
 
   /* ---------------- 설정 시트 ---------------- */
@@ -1511,6 +1836,8 @@ var App = (function () {
     clearFilter: clearFilter,
     openDetail: openDetail,
     setStatus: setStatus,
+    toggleGear: toggleGear,
+    saveJournal: saveJournal,
     openEdit: openEdit,
     openAdd: openAdd,
     saveForm: saveForm,
