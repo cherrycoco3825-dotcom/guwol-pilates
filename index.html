@@ -1204,7 +1204,7 @@ var App = (function () {
       + '<span class="sh-kind">' + esc(r.kind) + '</span>'
       + '<div class="sh-title"><h2>' + esc(r.cls) + '</h2>'
       + '<p>' + dLong(r.date) + ' ' + esc(r.start + '~' + r.end) + ' · ' + esc(r.instructor) + ' 강사</p>'
-      + '<div style="margin-top:8px"><span class="badge b-' + SC[st] + '">' + SL[st] + '</span></div></span>'
+      + '<div style="margin-top:8px"><span class="badge b-' + SC[st] + '">' + SL[st] + '</span></div></div>'
       + '</div>'
       + '<div class="kv"><span class="k">예약 인원</span><span class="v">' + (r.members || []).length + ' / ' + r.cap + '명</span></div>'
       + '<div class="kv"><span class="k">수업 시간</span><span class="v">' + esc(r.start + '~' + r.end) + ' · 50분</span></div>'
