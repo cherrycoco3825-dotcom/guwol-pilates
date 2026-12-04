@@ -156,11 +156,11 @@ a{color:var(--teal)}
 
 .sample-note{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 12px;margin-bottom:10px;border-radius:14px;
-  background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.22);
-  color:#BFF6FB;font-size:11.5px;font-weight:650;line-height:1.4;
+  padding:8px 11px;margin-bottom:8px;border-radius:12px;
+  background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.16);
+  color:rgba(191,246,251,.82);font-size:10.5px;font-weight:650;line-height:1.4;
 }
-.sample-note button{flex:0 0 auto;font-size:11px;font-weight:800;color:#7DEBFA;text-decoration:underline;text-underline-offset:2px}
+.sample-note button{flex:0 0 auto;font-size:10.5px;font-weight:750;color:#7DEBFA;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------------- glass cards ---------------- */
 .card{
@@ -283,10 +283,10 @@ a{color:var(--teal)}
 .cell.today{border-color:rgba(45,212,191,.9);box-shadow:0 0 0 1px rgba(45,212,191,.5),0 0 16px rgba(45,212,191,.26)}
 .cell.today .day-num{background:#2DD4BF;color:#04211F;box-shadow:0 0 10px rgba(45,212,191,.5)}
 
-.cell-title{position:absolute;inset:21px 5px 10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cell-title{position:absolute;inset:19px 4px 9px;display:flex;align-items:center;justify-content:center;text-align:center}
 .cell-title span{
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
-  font-size:8px;font-weight:650;line-height:1.3;color:rgba(245,247,250,.6);word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:7.5px;font-weight:650;line-height:1.35;color:rgba(245,247,250,.66);word-break:keep-all;
 }
 .cell.no-thumb{background:linear-gradient(160deg,var(--soft,#152027),rgba(9,18,22,.92))}
 .cell .sbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sc,#98A2B3);opacity:.92}
