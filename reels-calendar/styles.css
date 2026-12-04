@@ -174,7 +174,7 @@ a{color:var(--teal)}
 }
 
 /* ---------------- hero ---------------- */
-.hero{padding:13px 16px 15px;margin-bottom:10px;overflow:hidden}
+.hero{padding:12px 16px 13px;margin-bottom:8px;overflow:hidden}
 .hero::after{
   content:'';position:absolute;right:-40px;bottom:-64px;width:200px;height:160px;border-radius:50%;
   background:radial-gradient(circle,rgba(34,211,238,.24),rgba(34,211,238,0) 66%);
@@ -214,7 +214,7 @@ a{color:var(--teal)}
 .dm-digit{display:grid;grid-template-columns:repeat(5,var(--d));grid-auto-rows:var(--d);gap:var(--g)}
 .dm-digit i{width:var(--d);height:var(--d);border-radius:50%;background:rgba(245,247,250,.11)}
 .dm-digit i.on{background:rgba(245,247,250,.93);box-shadow:0 0 4px rgba(255,255,255,.18)}
-.dot-num.lg{--d:5.2px;--g:2.4px;gap:9px}
+.dot-num.lg{--d:4.8px;--g:2.2px;gap:8px}
 .dot-num.lg .dm-digit i.on{background:linear-gradient(180deg,#FFFFFF,#CDEDEA);box-shadow:0 0 6px rgba(255,255,255,.25)}
 .dot-num.sm{--d:3px;--g:1.8px;gap:4.5px}
 .dot-num.sm .dm-digit i.on{background:rgba(245,247,250,.9)}
@@ -222,7 +222,7 @@ a{color:var(--teal)}
 .dot-num.cyan .dm-digit i.on{background:#22D3EE;box-shadow:0 0 6px rgba(34,211,238,.45)}
 
 /* ---------------- summary tiles ---------------- */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
 .tile{
   position:relative;padding:11px 11px 12px;border-radius:18px;
   border:1px solid rgba(255,255,255,.11);
@@ -238,7 +238,7 @@ a{color:var(--teal)}
 
 /* ---------------- calendar ---------------- */
 .cal-card{padding:12px 10px 6px}
-.cal-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 9px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 7px}
 .cal-head > span:first-child{font-size:9px;font-weight:750;letter-spacing:.16em;color:rgba(245,247,250,.42)}
 .ticks{display:flex;align-items:flex-end;gap:3px;height:9px}
 .ticks i{width:1px;height:4px;background:rgba(255,255,255,.18);border-radius:1px}
@@ -254,7 +254,7 @@ a{color:var(--teal)}
 
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cell{
-  position:relative;display:block;width:100%;aspect-ratio:3/4;
+  position:relative;display:block;width:100%;aspect-ratio:4/5;
   border-radius:11px;overflow:hidden;padding:0;text-align:left;
   background:rgba(255,255,255,.032);
   border:1px solid rgba(255,255,255,.05);
