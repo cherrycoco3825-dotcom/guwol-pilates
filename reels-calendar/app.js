@@ -7,9 +7,9 @@
 
 /* ---------------- constants ---------------- */
 const STATUSES = [
-  { key:'plan',      label:'기획 중',     short:'기획', color:'#9BA7B7', soft:'rgba(155,167,183,.16)' },
-  { key:'edit',      label:'편집 중',     short:'편집', color:'#A78BFA', soft:'rgba(167,139,250,.16)' },
-  { key:'scheduled', label:'예약',        short:'예약', color:'#5CA8FF', soft:'rgba(92,168,255,.16)' },
+  { key:'plan',      label:'기획 중',     short:'기획', color:'#AEBBCB', soft:'rgba(174,187,203,.16)' },
+  { key:'edit',      label:'편집 중',     short:'편집', color:'#B49BFF', soft:'rgba(180,155,255,.16)' },
+  { key:'scheduled', label:'예약',        short:'예약', color:'#74B9FF', soft:'rgba(116,185,255,.16)' },
   { key:'done',      label:'업로드 완료', short:'완료', color:'#2DD4BF', soft:'rgba(45,212,191,.17)' }
 ];
 const STATUS_MAP = STATUSES.reduce((m,s)=>{ m[s.key]=s; return m; }, {});
@@ -64,7 +64,7 @@ function dotNumber(value, cls){
 /* vertical tick gauge */
 function gaugeHtml(pct){
   pct = Math.max(0, Math.min(100, Math.round(pct)||0));
-  const ticks = 18;
+  const ticks = 14;
   const lit = Math.round(pct / 100 * ticks);
   let html = '';
   for(let i=0;i<ticks;i++) html += `<i class="${i<lit?'on':''}"></i>`;
