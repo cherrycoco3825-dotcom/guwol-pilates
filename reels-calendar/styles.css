@@ -396,7 +396,7 @@ a{color:var(--teal)}
   animation:fadeIn .2s ease-out;
 }
 .sheet{
-  width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
   background:linear-gradient(180deg,rgba(21,27,32,.975) 0%,rgba(13,19,23,.99) 42%,rgba(10,16,20,.995) 100%);
   border:1px solid rgba(255,255,255,.13);border-bottom:0;
@@ -523,7 +523,7 @@ input.inp::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.55)}
 
 /* ---------------- detail ---------------- */
 .detail-cover{
-  position:relative;height:min(40dvh,318px);border-radius:18px;overflow:hidden;
+  position:relative;height:318px;height:min(40dvh,318px);border-radius:18px;overflow:hidden;
   border:1px solid rgba(255,255,255,.12);background:#0B1216;margin-bottom:15px;
   display:grid;place-items:center;
 }
@@ -559,7 +559,7 @@ input.inp::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.55)}
 .detail-memo{
   white-space:pre-wrap;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
   border-radius:13px;padding:12px 13px;font-size:12.5px;line-height:1.62;color:rgba(245,247,250,.72);
-  max-height:30dvh;overflow:auto;
+  max-height:280px;max-height:30dvh;overflow:auto;
 }
 .detail-empty-link{font-size:11.5px;color:rgba(245,247,250,.32);margin:14px 0 0;font-weight:550}
 .link-row{display:flex;gap:8px;margin-top:15px}
