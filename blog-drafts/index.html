@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>채리코코 원고함</title>
+<style>
+  :root {
+    --bg: #FAF7F5;
+    --surface: #FFFFFF;
+    --surface-sub: #F4EFEA;
+    --text: #221E1D;
+    --text-muted: #786F6B;
+    --border: #EAE2DC;
+    --accent: #E25B76;
+    --accent-soft: #FDECEF;
+    --accent-hover: #CC4964;
+    --green: #2B8A5B;
+    --green-soft: #E8F5EE;
+    --warn: #B85C14;
+    --warn-soft: #FFF4E8;
+    --shadow: 0 4px 16px rgba(34, 30, 29, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171413;
+      --surface: #221E1D;
+      --surface-sub: #2C2725;
+      --text: #F5F0ED;
+      --text-muted: #A69C97;
+      --border: #38312E;
+      --accent: #F06D87;
+      --accent-soft: rgba(240, 109, 135, 0.16);
+      --accent-hover: #FF829B;
+      --green: #4DC488;
+      --green-soft: rgba(77, 196, 136, 0.16);
+      --warn: #F4A261;
+      --warn-soft: rgba(244, 162, 97, 0.15);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .post-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .post-tabs::-webkit-scrollbar { display: none; }
+  .post-tab {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .post-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .dot-done {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .post-tab.active .dot-done { background: #fff; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .meta-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .status-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .status-btn.done {
+    background: var(--green-soft);
+    border-color: transparent;
+    color: var(--green);
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .title-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .title-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-sub);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .title-text {
+    font-size: 14px;
+    font-weight: 500;
+    word-break: keep-all;
+  }
+  .mini-copy {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-copy:active { transform: scale(0.97); }
+  .notice-box {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .body-preview {
+    display: block;
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    overflow: hidden;
+    background: var(--surface-sub);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 16px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+    max-height: 460px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+  }
+  .tag-box {
+    background: var(--surface-sub);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    word-break: break-word;
+    margin-bottom: 10px;
+  }
+  .check-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .photo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .photo-card {
+    background: var(--surface-sub);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+  .photo-card img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    display: block;
+    background: #fff;
+  }
+  .photo-cap {
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .photo-tag {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .photo-dl {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .floating-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 75%, transparent);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .floating-inner {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .btn-primary {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(226, 91, 118, 0.35);
+  }
+  .btn-primary:active { transform: scale(0.98); background: var(--accent-hover); }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .toast {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="toast" id="toast">복사됐어요!</div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">🍒</div>
+      <div>
+        <h1>채리코코 원고함</h1>
+        <p>버튼 한 번으로 문단 빈 줄까지 그대로 복사</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="post-tabs" id="postTabs"></div>
+  <div id="postContainer"></div>
+</div>
+
+<div class="floating-bar">
+  <div class="floating-inner">
+    <button class="btn-secondary" id="copyTagsBtn">해시태그 복사</button>
+    <button class="btn-primary" id="copyBodyBtn">본문 전체 복사하기</button>
+  </div>
+</div>
+
+<script>
+const POSTS = [
+  {
+    id: "2026-12-07-youth-dream",
+    date: "2026-12-07",
+    shortTitle: "청년 주택드림 전환 후기",
+    category: "정보 · 후기",
+    warning: "✅ [사진4], [사진5], [사진7], [사진8]의 실명·주소·계좌번호는 미리 모자이크 처리해 두었어요!",
+    titles: [
+      "국민은행 청년 주택드림 청약통장 전환 후기 일반청약 비교부터 비대면 절차까지",
+      "KB스타뱅킹 청년주택드림청약통장 전환 방법 일반청약 비교와 이자 정산 꿀팁",
+      "청년 주택드림 청약통장 전환 완료 일반청약 비교 및 장기미사용 해제 절차"
+    ],
+    body: `안녕하세요 이웃님들 채리코코예요 :) 🎀
+
+───♡───
+
+2018년에 만들어 둔 일반 주택청약종합저축을
+드디어 청년 주택드림 청약통장 으로 바꿨어요 ~ ◡̈ ୨୧
+
+사실 부모님과 같은 세대에 살고 있어서
+저는 청년주택드림청약통장 전환 대상이 안 될 줄 알았거든요
+
+알고 보니 조건이 달라져서
+오늘 바로 비대면으로 끝냈습니당 ૮ ˃̵ ֊ ˂̵ ა
+
+[사진1: KB스타뱅킹 청약/채권 관리 메뉴 화면]
+
+내가 갑자기 전환을 결심한 이유 💡
+
+청약 공고를 보다가 나중에 공공분양이나
+청년 특별공급에 당첨됐을 때를 찾아봤어요
+
+그때 저금리 대출을 받으려면
+청년 주택드림 청약통장 이 꼭 필요하더라고요
+
+게다가 전환 후 1년 이상 유지해야
+대출 자격이 생긴다고 해서 미리 바꿔 두기로 했음!!!
+
+[사진2: KB스타뱅킹 통합검색에서 청년 주택드림 청약통장 찾은 화면]
+
+기존 가입 기간이랑 97회차 납입 이력이
+그대로 이어진다는 점도 마음 놓였어요 ⌯•͈ᴗ•͈⌯ಣ
+
+───♡───
+
+일반청약 비교 핵심만 쏙 정리 💸
+
+전환하기 전에 일반청약 비교 를 해 보니까
+차이가 생각보다 꽤 크더라고요
+
+1. 금리 차이
+일반 주택청약종합저축은 연 3.1% 수준인데
+청년 주택드림 청약통장 은 2년 이상 유지 시
+신규 납입분에 최고 연 4.5%가 적용돼요
+
+2. 저금리 대출 연계
+일반청약 비교 시 가장 큰 차이는 바로 대출이에요
+이 통장으로 청약에 당첨되면
+최저 연 2%대 금리로 대출을 받을 수 있거든요
+
+[사진3: 증명서 발급 로딩 화면]
+
+3. 부모님 집이 있어도 가능
+예전 청년우대형과 달리 본인만 무주택이면
+부모님과 같은 세대여도 청년주택드림청약통장 전환 이 가능해요
+
+다만 비과세 혜택은 세대 전체 무주택 조건이라
+저는 비과세 신청은 빼고 일반 과세로 진행했어요
+
+KB스타뱅킹 청약통장 전환 방법 🏦
+
+막상 하려고 보니까 메뉴 찾는 것부터
+은근히 헷갈리는 포인트가 많았어요 ･ﾟ✧
+
+청약통장 전환 방법 순서대로 알려드릴게요
+
+[사진4: 전환신규 희망입주정보 설문 화면]
+
+먼저 기존 계좌 관리 메뉴가 아니라
+KB스타뱅킹 돋보기 검색에서 상품을 찾아야 해요
+
+상품가입 안의 청년 주택드림 청약통장 을 누르면
+자동으로 전환신규 절차로 넘어가더라고요
+
+[사진5: 필수입력정보 및 자동이체 설정 화면]
+
+다음은 필수입력정보 체크예요
+각서 확인만 체크하고
+비과세 대상이 아니면 비과세신청등록 은 꼭 비워 두세요
+
+자동이체도 전환 시 풀리니까
+여기서 원하는 금액으로 다시 걸어 두면 편해요
+(저는 기존처럼 월 2만 원 매월 1일로 걸어 뒀어요)
+
+[사진6: 장기미사용 이체제한 팝업 화면]
+
+진행 중 막혔던 장기미사용 이체제한 🔓
+
+넘어가려는데 갑자기 장기미사용 이체제한이 떴어요 ㅋㅋ
+
+국민은행 입출금 계좌를 오래 안 써서 막힌 거였는데
+해지 후 신규 계좌로 돈이 옮겨지는 방식이라
+이 제한부터 풀어야 다음으로 넘어가더라고요
+
+돋보기에서 장기미사용 검색해서
+신분증 촬영으로 2분 만에 바로 풀고 왔습니당 ૮ ᴗ͈ˬᴗ͈ෆა
+
+[사진7: 전환해지정보 확인 화면]
+
+이자 정산이랑 실제 완료 후기
+
+모든 인증을 마치니까 기존 442만 원 원금이랑
+97회차, 2018년 순위기산일까지 그대로 승계됐어요
+
+[사진8: 전환 완료 후 입출금 거래내역 화면]
+
+[사진9: 청년 주택드림 청약통장 전환신규 완료 화면]
+
+참고로 전환 완료 후 거래내역에는
+1회차 전환신규로 뜨지만
+청약 순위조회에서는 기존 97회차랑 가입일이 그대로 인정돼요
+
+그리고 전환 시점까지 쌓여 있던 세후 이자 480,410원이
+입출금 통장으로 바로 들어왔더라고요
+
+청약통장은 원래 단리라서 이자 위에 이자가 안 붙으니
+오늘 받은 48만 원은 따로 굴리는 게 오히려 이득임!!! 🧸
+
+청약통장 전환 방법 어렵지 않으니
+청년주택드림청약통장 전환 미리 챙겨 두시길 추천해요 ෆ◡̈ෆ
+
+───♡───
+
+이런 분께 참고가 될 것 같아요
+
+✔ 일반청약 비교 후 갈아탈지 고민 중인 분
+
+✔ 부모님과 함께 살아서 청년주택드림청약통장 전환 망설이던 분
+
+✔ KB스타뱅킹 청약통장 전환 방법 헷갈리는 분
+
+✔ 장기미사용 이체제한 때문에 중간에 멈춘 분
+
+정리하면
+
+일반청약 비교 해 보면 금리랑 추후 대출 혜택 때문에
+조건만 맞으면 청년주택드림청약통장 전환 이 훨씬 유리해요
+
+기존 회차랑 가입 기간은 100% 그대로 이어지니
+청약통장 전환 방법 보고 가볍게 바꿔 두세요 ૮ • ﻌ - ა ♡`,
+    tags: "#청년주택드림청약통장 #청년주택드림청약통장전환 #일반청약비교 #청약통장전환방법 #국민은행청약전환 #KB스타뱅킹 #청약통장 #청년청약 #내집마련 #재테크",
+    photos: [
+      { tag: "사진1", src: "images/photo1.jpg", desc: "청약/채권 관리 메뉴" },
+      { tag: "사진2", src: "images/photo2.jpg", desc: "통합검색 상품 화면" },
+      { tag: "사진3", src: "images/photo3.jpg", desc: "증명서 발급 로딩" },
+      { tag: "사진4", src: "images/photo4.jpg", desc: "희망입주정보 (모자이크 완료)" },
+      { tag: "사진5", src: "images/photo5.jpg", desc: "필수입력정보 (모자이크 완료)" },
+      { tag: "사진6", src: "images/photo6.jpg", desc: "장기미사용 이체제한 팝업" },
+      { tag: "사진7", src: "images/photo7.jpg", desc: "전환해지정보 (모자이크 완료)" },
+      { tag: "사진8", src: "images/photo8.jpg", desc: "입출금 내역 (모자이크 완료)" },
+      { tag: "사진9", src: "images/photo9.jpg", desc: "97회차·가입일 승계 완료" }
+    ],
+    notes: [
+      "공백 제외 1,656자 (1,500~2,000자 기준 충족)",
+      "키워드 4종(청년 주택드림 청약통장 6회 / 청년주택드림청약통장 전환 5회 / 일반청약 비교 5회 / 청약통장 전환 방법 5회) 반영 완료",
+      "개인정보(실명·주소·계좌번호) 모자이크 처리 완료"
+    ]
+  }
+];
+
+let currentId = POSTS[0].id;
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function copyPlainText(text, label, fallbackEl) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.left = "-9999px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch (e) {}
+  document.body.removeChild(ta);
+
+  if (ok) {
+    showToast(label + " 줄바꿈 그대로 복사됐어요!");
+  } else if (fallbackEl) {
+    const range = document.createRange();
+    range.selectNodeContents(fallbackEl);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    showToast("전체 선택됐어요! 뜬 메뉴에서 [복사]를 눌러 주세요");
+  }
+}
+
+function getStatus(id) {
+  return localStorage.getItem("post_status_" + id) === "done";
+}
+
+async function downloadAllZip(id) {
+  const post = POSTS.find(p => p.id === id);
+  if (!post || !post.photos || !post.photos.length) return;
+  showToast("사진 9장을 묶는 중...");
+  try {
+    const entries = [];
+    for (let i = 0; i < post.photos.length; i++) {
+      const ph = post.photos[i];
+      const res = await fetch(ph.src);
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const num = String(i + 1).padStart(2, "0");
+      entries.push({ name: `${num}_${ph.tag}.jpg`, data: buf });
+    }
+    const zipBlob = buildZipBlob(entries);
+    const url = URL.createObjectURL(zipBlob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "청년주택드림_블로그사진_9장.zip";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showToast("사진 9장 ZIP 파일 저장 완료!");
+  } catch (e) {
+    showToast("저장에 실패했어요. 채팅에 올린 ZIP 파일을 받아 주세요!");
+  }
+}
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) {
+      c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+    }
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function buildZipBlob(entries) {
+  const enc = new TextEncoder();
+  const parts = [];
+  const centrals = [];
+  let offset = 0;
+
+  for (const ent of entries) {
+    const nameBytes = enc.encode(ent.name);
+    const crc = crc32(ent.data);
+    const size = ent.data.length;
+
+    const local = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    local.set(nameBytes, 30);
+
+    parts.push(local, ent.data);
+
+    const central = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(central.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    central.set(nameBytes, 46);
+
+    centrals.push(central);
+    offset += local.length + size;
+  }
+
+  let cdSize = 0;
+  for (const c of centrals) cdSize += c.length;
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...parts, ...centrals, eocd], { type: "application/zip" });
+}
+
+function toggleStatus(id) {
+  const next = getStatus(id) ? "pending" : "done";
+  localStorage.setItem("post_status_" + id, next);
+  render();
+}
+
+function render() {
+  const tabsEl = document.getElementById("postTabs");
+  tabsEl.innerHTML = "";
+  POSTS.forEach(p => {
+    const btn = document.createElement("button");
+    btn.className = "post-tab" + (p.id === currentId ? " active" : "");
+    const dot = getStatus(p.id) ? '<span class="dot-done"></span>' : '';
+    btn.innerHTML = dot + p.shortTitle;
+    btn.onclick = () => { currentId = p.id; render(); };
+    tabsEl.appendChild(btn);
+  });
+
+  const post = POSTS.find(p => p.id === currentId) || POSTS[0];
+  const isDone = getStatus(post.id);
+
+  const c = document.getElementById("postContainer");
+  c.innerHTML = `
+    <div class="card">
+      <div class="meta-row">
+        <span class="meta-date">${post.date} · ${post.category}</span>
+        <button class="status-btn ${isDone ? 'done' : ''}" id="statusBtn">
+          ${isDone ? "✓ 발행 완료" : "발행 전 (눌러서 완료 표시)"}
+        </button>
+      </div>
+      ${post.warning ? `<div class="notice-box">${post.warning}</div>` : ""}
+      <div class="section-label"><span>제목 후보 3가지</span></div>
+      <div class="title-list">
+        ${post.titles.map((t, idx) => `
+          <div class="title-item">
+            <span class="title-text" id="titleText_${idx}">${t}</span>
+            <button class="mini-copy" data-title="${idx}">선택·복사</button>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span>본문 미리보기 (빈 줄 그대로 복사돼요)</span>
+        <button class="mini-copy" id="copyBodyInline">전체 선택</button>
+      </div>
+      <textarea class="body-preview" id="bodyPreview" readonly></textarea>
+    </div>
+
+    ${post.photos && post.photos.length ? `
+    <div class="card">
+      <div class="section-label">
+        <span>첨부 사진 ${post.photos.length}장 (PC: 우클릭→이미지 복사 · 폰: 길게 눌러 저장)</span>
+        <a class="btn-mini" href="images/photos_all.zip" download="청년주택드림_블로그사진_9장.zip" style="text-decoration:none;">📦 9장 한 번에 받기 (ZIP)</a>
+      </div>
+      <div class="photo-grid">
+        ${post.photos.map(ph => `
+          <div class="photo-card">
+            <img src="${ph.src}" alt="${ph.tag}">
+            <div class="photo-cap">
+              <span class="photo-tag">${ph.tag}</span>
+              <span>${ph.desc}</span>
+              <a class="photo-dl" href="${ph.src}" download="${ph.tag}.jpg">저장하기</a>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+    ` : ""}
+
+    <div class="card">
+      <div class="section-label"><span>해시태그 (10개)</span></div>
+      <div class="tag-box" id="tagBox"></div>
+      <ul class="check-list">
+        ${post.notes.map(n => `<li>${n}</li>`).join("")}
+      </ul>
+    </div>
+  `;
+
+  const bodyEl = document.getElementById("bodyPreview");
+  bodyEl.value = post.body;
+  bodyEl.style.height = "auto";
+  bodyEl.style.height = bodyEl.scrollHeight + "px";
+  document.getElementById("tagBox").textContent = post.tags;
+  document.getElementById("statusBtn").onclick = () => toggleStatus(post.id);
+
+  c.querySelectorAll("[data-title]").forEach(btn => {
+    btn.onclick = () => copyPlainText(post.titles[Number(btn.dataset.title)], "제목이", document.getElementById("titleText_" + btn.dataset.title));
+  });
+  document.getElementById("copyBodyInline").onclick = () => copyPlainText(post.body, "본문 전체가", bodyEl);
+  document.getElementById("copyBodyBtn").onclick = () => copyPlainText(post.body, "본문 전체가", bodyEl);
+  document.getElementById("copyTagsBtn").onclick = () => copyPlainText(post.tags, "해시태그가", document.getElementById("tagBox"));
+}
+
+render();
+</script>
+</body>
+</html>
