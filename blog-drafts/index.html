@@ -536,7 +536,11 @@ KB스타뱅킹 돋보기 검색에서 상품을 찾아야 해요
 조건만 맞으면 청년주택드림청약통장 전환 이 훨씬 유리해요
 
 기존 회차랑 가입 기간은 100% 그대로 이어지니
-청약통장 전환 방법 보고 가볍게 바꿔 두세요 ૮ • ﻌ - ა ♡`,
+청약통장 전환 방법 보고 가볍게 바꿔 두세요 ૮ • ﻌ - ა ♡
+
+───♡───
+
+#청년주택드림청약통장 #청년주택드림청약통장전환 #일반청약비교 #청약통장전환방법 #국민은행청약전환 #KB스타뱅킹 #청약통장 #청년청약 #내집마련 #재테크`,
     tags: "#청년주택드림청약통장 #청년주택드림청약통장전환 #일반청약비교 #청약통장전환방법 #국민은행청약전환 #KB스타뱅킹 #청약통장 #청년청약 #내집마련 #재테크",
     photos: [
       { tag: "사진1", src: "images/photo1.jpg", desc: "청약/채권 관리 메뉴" },
@@ -781,7 +785,10 @@ function render() {
     ` : ""}
 
     <div class="card">
-      <div class="section-label"><span>해시태그 (10개)</span></div>
+      <div class="section-label">
+        <span>해시태그 (10개)</span>
+        <button class="mini-copy" id="copyTagsInline">복사</button>
+      </div>
       <div class="tag-box" id="tagBox"></div>
       <ul class="check-list">
         ${post.notes.map(n => `<li>${n}</li>`).join("")}
@@ -800,7 +807,8 @@ function render() {
     btn.onclick = () => copyPlainText(post.titles[Number(btn.dataset.title)], "제목이", document.getElementById("titleText_" + btn.dataset.title));
   });
   document.getElementById("copyBodyInline").onclick = () => copyPlainText(post.body, "본문 전체가", bodyEl);
-  document.getElementById("copyBodyBtn").onclick = () => copyPlainText(post.body, "본문 전체가", bodyEl);
+  document.getElementById("copyBodyBtn").onclick = () => copyPlainText(post.body, "본문 전체(태그 포함)가", bodyEl);
+  document.getElementById("copyTagsInline").onclick = () => copyPlainText(post.tags, "해시태그가", document.getElementById("tagBox"));
   document.getElementById("copyTagsBtn").onclick = () => copyPlainText(post.tags, "해시태그가", document.getElementById("tagBox"));
 }
 
