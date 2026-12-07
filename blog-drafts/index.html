@@ -745,10 +745,41 @@ function getStatus(id) {
   return localStorage.getItem("post_status_" + id) === "done";
 }
 
+function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function handleZipClick(ev, id) {
+  ev.preventDefault();
+  downloadAllZip(id);
+  return false;
+}
+
 async function downloadAllZip(id) {
   const post = POSTS.find(p => p.id === id);
   if (!post || !post.photos || !post.photos.length) return;
   showToast(`사진 ${post.photos.length}장을 묶는 중...`);
+  // 원고함 안(오프라인 미니앱)에서는 ZIP 파일이 함께 실리지 않으므로 사진에서 직접 묶어요
+  if (post.zipHref) {
+    try {
+      const r = await fetch(post.zipHref);
+      if (r.ok) {
+        const b = await r.blob();
+        if (b.size > 0) {
+          saveBlob(b, post.zipDownload || "blog_photos.zip");
+          showToast(`사진 ${post.photos.length}장 ZIP 파일 저장 완료!`);
+          return;
+        }
+      }
+    } catch (e) { /* 아래에서 직접 묶기 */ }
+  }
   try {
     const entries = [];
     for (let i = 0; i < post.photos.length; i++) {
@@ -759,14 +790,7 @@ async function downloadAllZip(id) {
       entries.push({ name: `${num}_${ph.tag}.jpg`, data: buf });
     }
     const zipBlob = buildZipBlob(entries);
-    const url = URL.createObjectURL(zipBlob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = post.zipDownload || "blog_photos.zip";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    saveBlob(zipBlob, post.zipDownload || "blog_photos.zip");
     showToast(`사진 ${post.photos.length}장 ZIP 파일 저장 완료!`);
   } catch (e) {
     showToast("저장에 실패했어요. 채팅에 올린 ZIP 파일을 받아 주세요!");
@@ -908,7 +932,7 @@ function render() {
     <div class="card">
       <div class="section-label">
         <span>첨부 사진 ${post.photos.length}장 (PC: 우클릭→이미지 복사 · 폰: 길게 눌러 저장)</span>
-        <a class="btn-mini" href="${post.zipHref}" download="${post.zipDownload}" style="text-decoration:none;">📦 ${post.photos.length}장 한 번에 받기 (ZIP)</a>
+        <a class="btn-mini" href="${post.zipHref}" download="${post.zipDownload}" onclick="return handleZipClick(event, '${post.id}')" style="text-decoration:none;">📦 ${post.photos.length}장 한 번에 받기 (ZIP)</a>
       </div>
       <div class="photo-grid${post.photoShape === "square" ? " square" : ""}">
         ${post.photos.map(ph => `
