@@ -2074,7 +2074,7 @@ function render() {
     ${post.photos && post.photos.length ? `
     <div class="card">
       <div class="section-label">
-        <span>첨부 사진 ${post.photos.length}장 (PC: 우클릭→이미지 복사 · 폰: 길게 눌러 저장)</span>
+        <span>첨부 ${post.photos.some(p => p.src.endsWith('.gif')) ? "사진 " + post.photos.filter(p => !p.src.endsWith('.gif')).length + "장 + 움짤 " + post.photos.filter(p => p.src.endsWith('.gif')).length + "개" : "사진 " + post.photos.length + "장"} (PC: 우클릭→이미지 복사 · 폰: 길게 눌러 저장)</span>
         <a class="btn-mini" href="${post.zipHref}" download="${post.zipDownload}" onclick="return handleZipClick(event, '${post.id}')" style="text-decoration:none;">📦 ${post.photos.length}장 한 번에 받기 (ZIP)</a>
       </div>
       <div class="photo-grid${post.photoShape === "square" ? " square" : ""}">
