@@ -762,6 +762,26 @@ var App = (function () {
     for (var i = 0; i < o.reservations.length; i++) {
       var r = o.reservations[i];
       if (!r.members) r.members = [];
+      /* 1:1 개인 수업에는 '대기'가 없으므로, 예전에 개인+대기로 저장된 예약은 그룹 대기(6:1)로 보정한다 */
+      if (r.kind === '개인' && r.status === '대기') {
+        r.kind = '그룹';
+        r.cls = K_CLASS['그룹'];
+        r.cap = 6;
+        var have = {}, cleaned = [];
+        for (var mi = 0; mi < r.members.length; mi++) {
+          var mn = r.members[mi];
+          if (mn && !have[mn]) { have[mn] = 1; cleaned.push(mn); }
+        }
+        r.members = cleaned;
+        var gbase = Math.floor(hash01('wait:' + (r.id || (r.date + r.start))) * POOL.length) % POOL.length;
+        for (var pj = 0; pj < POOL.length && r.members.length < 6; pj++) {
+          var pc = POOL[(gbase + pj) % POOL.length];
+          if (have[pc]) continue;
+          have[pc] = 1;
+          r.members.push(pc);
+          if (!o.members[pc]) o.members[pc] = { pass: '10회권', remain: 0, phone: '010-****-****', memo: K_CLASS['그룹'] };
+        }
+      }
       if (typeof r.cap !== 'number') r.cap = K_CAP[r.kind] || r.members.length || 1;
       if (r.end == null) r.end = addMin(r.start, 50);
     }
@@ -849,20 +869,42 @@ var App = (function () {
         for (k = 0; k < slots.length; k++) {
           var mins = slots[k];
           var start = pad2(Math.floor(mins / 60)) + ':' + pad2(mins % 60);
-          var nm = null, base = Math.floor(rnd() * POOL.length);
-          for (j = 0; j < POOL.length; j++) {
-            var cand = POOL[(base + j) % POOL.length];
-            if (!usedName[cand]) { nm = cand; break; }
+          var st = genStatus(ds, start, t);
+          var base = Math.floor(rnd() * POOL.length);
+          var mems = [];
+          if (st === '대기') {
+            /* '대기' 슬롯은 1:1 개인이 아니라 기구 그룹 6:1 수업으로 만들고, 회원 6명을 중복 없이 채운다 */
+            for (j = 0; j < POOL.length && mems.length < 6; j++) {
+              var gc = POOL[(base + j) % POOL.length];
+              if (!usedName[gc]) { usedName[gc] = 1; mems.push(gc); }
+            }
+            for (j = 0; j < POOL.length && mems.length < 6; j++) {
+              var gc2 = POOL[(base + j) % POOL.length];
+              if (mems.indexOf(gc2) < 0) mems.push(gc2);
+            }
+            res.push({
+              id: 'g' + ds.replace(/-/g, '') + start.replace(':', ''),
+              date: ds, start: start, end: addMin(start, 50),
+              kind: '그룹', cls: K_CLASS['그룹'], cap: 6,
+              instructor: instructors[(dayNo + k) % instructors.length],
+              members: mems, status: st
+            });
+          } else {
+            var nm = null;
+            for (j = 0; j < POOL.length; j++) {
+              var cand = POOL[(base + j) % POOL.length];
+              if (!usedName[cand]) { nm = cand; break; }
+            }
+            if (!nm) nm = POOL[base];
+            usedName[nm] = 1;
+            res.push({
+              id: 'g' + ds.replace(/-/g, '') + start.replace(':', ''),
+              date: ds, start: start, end: addMin(start, 50),
+              kind: '개인', cls: K_CLASS['개인'], cap: 1,
+              instructor: instructors[(dayNo + k) % instructors.length],
+              members: [nm], status: st
+            });
           }
-          if (!nm) nm = POOL[base];
-          usedName[nm] = 1;
-          res.push({
-            id: 'g' + ds.replace(/-/g, '') + start.replace(':', ''),
-            date: ds, start: start, end: addMin(start, 50),
-            kind: '개인', cls: K_CLASS['개인'], cap: 1,
-            instructor: instructors[(dayNo + k) % instructors.length],
-            members: [nm], status: genStatus(ds, start, t)
-          });
         }
       }
       dayNo++;
@@ -872,8 +914,8 @@ var App = (function () {
     // 이용권 · 잔여 횟수: 실제 수업 수에 맞춰 자연스럽게 배정
     var cnt = {};
     for (i = 0; i < res.length; i++) {
-      var who = res[i].members[0];
-      cnt[who] = (cnt[who] || 0) + 1;
+      var memList = res[i].members || [];
+      for (j = 0; j < memList.length; j++) cnt[memList[j]] = (cnt[memList[j]] || 0) + 1;
     }
     for (i = 0; i < POOL.length; i++) {
       var cntN = cnt[POOL[i]] || 0;
@@ -1274,6 +1316,21 @@ var App = (function () {
   }
 
   /* ---------------- 예약 추가/수정 ---------------- */
+  /* '대기'는 그룹 수업의 대기석 의미이므로 1:1 개인 수업 상태 목록에서는 뺀다 */
+  function statusesFor(kind) {
+    return kind === '개인' ? STATUSES.filter(function (s) { return s !== '대기'; }) : STATUSES;
+  }
+  function syncStatusOptions(kind) {
+    var el = $('f-status');
+    if (!el) return;
+    var list = statusesFor(kind);
+    var cur = el.value || '확정';
+    if (list.indexOf(cur) < 0) cur = '확정';
+    el.innerHTML = list.map(function (s) {
+      return '<option value="' + s + '"' + (s === cur ? ' selected' : '') + '>' + SL[s] + '</option>';
+    }).join('');
+    if (el.value !== cur) el.value = cur;
+  }
   function formHTML(r) {
     var isNew = !r;
     var date = r ? r.date : U.sel;
@@ -1285,10 +1342,11 @@ var App = (function () {
     var mems = r ? (r.members || []).join(', ') : '';
     var cap = r ? r.cap : K_CAP[kind];
     var st = r ? eff(r) : '확정';
+    if (kind === '개인' && st === '대기') st = '확정';
     var m0 = r && r.members[0] ? (D.members[r.members[0]] || {}) : {};
     var optKind = KINDS.map(function (k) { return '<option' + (k === kind ? ' selected' : '') + '>' + k + '</option>'; }).join('');
     var optInstr = D.instructors.map(function (i) { return '<option' + (i === instr ? ' selected' : '') + '>' + esc(i) + '</option>'; }).join('');
-    var optSt = STATUSES.map(function (s) { return '<option value="' + s + '"' + (s === st ? ' selected' : '') + '>' + SL[s] + '</option>'; }).join('');
+    var optSt = statusesFor(kind).map(function (s) { return '<option value="' + s + '"' + (s === st ? ' selected' : '') + '>' + SL[s] + '</option>'; }).join('');
 
     return '<div class="sh-head"><div class="sh-title"><h2>' + (isNew ? '예약 추가' : '예약 수정') + '</h2>'
       + '<p>' + (isNew ? '날짜와 시간을 지정해 새 예약을 등록합니다' : '예약 정보를 고치면 바로 저장됩니다') + '</p></div></div>'
@@ -1323,6 +1381,7 @@ var App = (function () {
       if (isDefault) clsEl.value = K_CLASS[k];
     }
     if (capEl) capEl.value = K_CAP[k];
+    syncStatusOptions(k);
   }
 
   function saveForm() {
@@ -1338,6 +1397,7 @@ var App = (function () {
     var cap = parseInt(val('f-cap'), 10);
     if (!cap || cap < 1) cap = Math.max(names.length, K_CAP[kind] || 1);
     var st = val('f-status') || '확정';
+    if (kind === '개인' && st === '대기') st = '확정';   /* 개인 수업에는 대기 상태가 없음 */
     var pass = val('f-pass');
     var remainRaw = val('f-remain');
 
